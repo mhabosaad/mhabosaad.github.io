@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
     year: 2026,
     // ضع مسار شعارك الأصلي هنا بعد رفعه إلى المجلد assets/img
     // مثال: "assets/img/logo.png" — إذا تُرك فارغاً يظهر الاسم كنص.
-    logo: ""
+    logo: "assets/img/logo.png"
   },
 
   contact: {
