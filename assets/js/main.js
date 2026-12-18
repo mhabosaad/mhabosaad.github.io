@@ -192,7 +192,7 @@
     $("#filters").innerHTML = used.map(k => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${cats[k]}</button>`).join("");
     $("#workGrid").innerHTML = works.filter(w => filter === "all" || w.category === filter).map(w => {
       const tag = w.video ? "button" : w.link ? "a" : "div";
-      const attr = w.video ? ` type="button" data-video="${esc(w.video)}" data-poster="${esc(w.image || "")}" data-title="${esc(w.title)}" aria-label="تشغيل: ${esc(w.title)}"`
+      const attr = w.video ? ` type="button" data-video="${esc(w.video)}" data-poster="${esc(w.image || "")}" data-title="${esc(w.title)}" data-link="${esc(w.link || "")}" data-link-label="${esc(w.linkLabel || "فتح العمل")}" data-loop="${w.loop ? 1 : ""}" aria-label="تشغيل: ${esc(w.title)}"`
         : w.link ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
       const play = w.video ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : "";
       return `<${tag} class="work"${attr}>
@@ -206,11 +206,14 @@
   $("#workGrid").addEventListener("click", e => {
     const b = e.target.closest("[data-video]"); if (!b) return;
     $("#vTitle").textContent = b.dataset.title;
-    vid.poster = b.dataset.poster; vid.src = b.dataset.video;
+    vid.poster = b.dataset.poster; vid.src = b.dataset.video; vid.loop = !!b.dataset.loop;
+    const vl = $("#vLink"); vl.hidden = !b.dataset.link;
+    if (b.dataset.link) { vl.href = b.dataset.link; vl.lastChild.textContent = " " + b.dataset.linkLabel; }
     if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute("open", "");
     vid.play().catch(() => {});
   });
   const closeV = () => { vid.pause(); vdlg.close ? vdlg.close() : vdlg.removeAttribute("open"); };
+  $("#vLink").prepend(document.createRange().createContextualFragment(icon("snapchat")));
   $("#vClose").addEventListener("click", closeV);
   vdlg.addEventListener("click", e => { if (e.target === vdlg) closeV(); });
   vdlg.addEventListener("close", () => vid.pause());

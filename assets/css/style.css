@@ -129,6 +129,7 @@ button.work{padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer
 .work:hover .play{transform:scale(1.08)}
 .vdlg{width:min(420px,calc(100vw - 24px))}
 .vdlg video{display:block;width:100%;max-height:calc(100dvh - 120px);aspect-ratio:9/16;background:#000}
+.vfoot{padding:14px}.vfoot .btn{width:100%}.vfoot:has([hidden]){display:none}
 .badge{position:absolute;top:12px;inset-inline-start:12px;background:#F7F2E8;color:#0E3B43;font:600 12px var(--head);padding:6px 12px;border-radius:999px}
 .work-body{padding:16px 18px}
 .work-body h3{font-size:17px}

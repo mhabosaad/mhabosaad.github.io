@@ -81,11 +81,15 @@ window.SITE_CONFIG = {
      لإضافة عمل حقيقي: انسخ عنصراً، غيّر البيانات، واجعل demo: false.
      image: مسار صورة داخل assets/img (مثال "assets/img/work-1.jpg")
      video: مسار فيديو داخل assets/works يُشغَّل داخل الموقع (اختياري)
-     link: رابط الفيديو أو العمل (اختياري)
+     link: رابط الفيديو أو العمل (اختياري) — مع الفيديو يظهر كزر تحته باسم linkLabel
      category: motion | design | lens | tech */
   portfolio: [
     { title: "موشن جرافيك إعلاني لكوفي VERSITO", category: "motion",
       image: "assets/works/versito-poster.jpg", video: "assets/works/versito-motion.mp4", link: "", demo: false },
+    { title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
+      image: "assets/works/maze-lens-poster.jpg", video: "assets/works/maze-lens.mp4", loop: true,
+      link: "https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=78515e8d98e644d5bfa853fe078cbb2a&metadata=01",
+      linkLabel: "جرّب العدسة في سناب شات", demo: false },
     { title: "إعلان متحرك لمتجر إلكتروني", category: "motion", image: "", link: "", demo: true },
     { title: "تصميم إعلاني لإطلاق منتج", category: "design", image: "", link: "", demo: true },
     { title: "عدسة سناب لمناسبة تخرج", category: "lens", image: "", link: "", demo: true },
