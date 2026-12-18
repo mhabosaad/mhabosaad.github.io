@@ -82,7 +82,7 @@ window.SITE_CONFIG = {
      image: مسار صورة داخل assets/img (مثال "assets/img/work-1.jpg")
      video: مسار فيديو داخل assets/works يُشغَّل داخل الموقع (اختياري)
      link: رابط الفيديو أو العمل (اختياري) — مع الفيديو يظهر كزر تحته باسم linkLabel
-     category: motion | design | lens | tech */
+     category: motion | explainer | design | lens | tech */
   portfolio: [
     { title: "موشن جرافيك إعلاني لكوفي VERSITO", category: "motion",
       image: "assets/works/versito-poster.jpg", video: "assets/works/versito-motion.mp4", link: "", demo: false },
@@ -92,6 +92,8 @@ window.SITE_CONFIG = {
       image: "assets/works/friends-donuts-poster.jpg", video: "assets/works/friends-donuts-motion.mp4", link: "", demo: false },
     { title: "موشن جرافيك إعلاني لكوفي عتيق", category: "motion",
       image: "assets/works/ateeg-poster.jpg", video: "assets/works/ateeg-motion.mp4", link: "", demo: false },
+    { title: "فيديو تعريفي: الإبلاغ عن المشاهدات الجوية المشبوهة", category: "explainer",
+      image: "assets/works/aerial-report-poster.jpg", video: "assets/works/aerial-report-explainer.mp4", link: "", demo: false },
     { title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
       image: "assets/works/maze-lens-poster.jpg", video: "assets/works/maze-lens.mp4", loop: true,
       link: "https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=78515e8d98e644d5bfa853fe078cbb2a&metadata=01",

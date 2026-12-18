@@ -177,11 +177,12 @@
   });
 
   /* ---------- معرض الأعمال ---------- */
-  const cats = { all: "الكل", motion: "موشن جرافيك", design: "تصاميم إعلانية", lens: "عدسات سناب", tech: "مشاريع تقنية" };
+  const cats = { all: "الكل", motion: "موشن جرافيك", explainer: "فيديوهات تعريفية", design: "تصاميم إعلانية", lens: "عدسات سناب", tech: "مشاريع تقنية" };
   const art = {
     motion: '<rect x="70" y="120" width="160" height="110" rx="22" fill="none" stroke="#D4B278" stroke-width="3"/><path d="M135 152v46l40-23z" fill="#D4B278"/>',
     design: '<rect x="80" y="90" width="140" height="180" rx="16" fill="#F7F2E8" opacity=".95"/><rect x="100" y="112" width="100" height="70" rx="10" fill="#D4B278"/><rect x="100" y="198" width="80" height="10" rx="5" fill="#0E3B43"/><rect x="100" y="218" width="56" height="10" rx="5" fill="#0E3B43" opacity=".5"/>',
     lens: '<circle cx="150" cy="180" r="56" fill="none" stroke="#D4B278" stroke-width="3"/><circle cx="150" cy="180" r="14" fill="#D4B278"/><path d="M96 116h-16v16M204 116h16v16M96 244h-16v-16M204 244h16v-16" fill="none" stroke="#F7F2E8" stroke-width="4" stroke-linecap="round"/>',
+    explainer: '<rect x="70" y="120" width="160" height="110" rx="22" fill="none" stroke="#D4B278" stroke-width="3"/><path d="M135 152v46l40-23z" fill="#D4B278"/>',
     tech: '<rect x="110" y="96" width="80" height="168" rx="18" fill="none" stroke="#D4B278" stroke-width="3"/><rect x="138" y="108" width="24" height="6" rx="3" fill="#D4B278"/><path d="M134 176l-14 12 14 12M166 176l14 12-14 12" fill="none" stroke="#F7F2E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   const placeholder = cat => `<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="375" fill="#0E3B43"/><circle cx="260" cy="40" r="120" fill="#145560"/><circle cx="20" cy="360" r="90" fill="none" stroke="#D4B278" stroke-opacity=".35"/>${art[cat] || art.design}</svg>`;
