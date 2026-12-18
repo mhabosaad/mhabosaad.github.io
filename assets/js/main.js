@@ -1,0 +1,208 @@
+/* MHABOSAAD — منطق الموقع
+   لا حاجة لتعديل هذا الملف لتغيير البيانات: عدّل assets/js/config.js فقط. */
+{
+  const cfg = window.SITE_CONFIG, I = window.ICONS, B = cfg.brand, C = cfg.contact;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const icon = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+
+  /* ---------- بيانات التواصل (مصدر واحد) ---------- */
+  const digits = C.phone.replace(/\D/g, "");
+  const waLink = text => `https://wa.me/${digits}${text ? "?text=" + encodeURIComponent(text) : ""}`;
+  const channels = [
+    { k: "whatsapp", name: "واتساب", sub: C.phoneDisplay, href: waLink(C.whatsappGreeting), ext: true, ltr: true },
+    { k: "phone", name: "اتصال مباشر", sub: C.phoneDisplay, href: `tel:${C.phone}`, ltr: true },
+    { k: "snapchat", name: "سناب شات", sub: C.snapchatHandle || "تابعني على سناب شات", href: C.snapchat, ext: true, ltr: !!C.snapchatHandle },
+    { k: "tiktok", name: "تيك توك", sub: C.tiktokHandle || "تابعني على تيك توك", href: C.tiktok, ext: true, ltr: !!C.tiktokHandle },
+    { k: "instagram", name: "إنستغرام", sub: C.instagramHandle || "تابعني على إنستغرام", href: C.instagram, ext: true, ltr: !!C.instagramHandle }
+  ].filter(c => c.href && !/^tel:$/.test(c.href));
+  const extAttr = c => c.ext ? ' target="_blank" rel="noopener"' : "";
+  const chip = c => `<a class="chip" data-k="${c.k}" href="${esc(c.href)}"${extAttr(c)} aria-label="${esc(c.name)}">${icon(c.k)}</a>`;
+  const sub = c => `<small${c.ltr ? ' class="ltr"' : ""}>${esc(c.sub)}</small>`;
+
+  // العلامة
+  $$("[data-brand]").forEach(el => el.textContent = B[el.dataset.brand]);
+  if (B.logo) ["logoMark", "logoMark2"].forEach(id => $("#" + id).innerHTML = `<img src="${esc(B.logo)}" alt="شعار ${esc(B.name)}">`);
+
+  // الأماكن التي تستخدم بيانات التواصل
+  $("#heroSocial").innerHTML = channels.map(chip).join("");
+  $("#footSocial").innerHTML = channels.map(chip).join("");
+  $("#phoneText").textContent = C.phoneDisplay;
+  $("#mainBtns").innerHTML =
+    `<a class="btn btn-call" href="tel:${esc(C.phone)}">${icon("phone")} اتصال مباشر</a>` +
+    `<a class="btn btn-wa" href="${esc(waLink(C.whatsappGreeting))}" target="_blank" rel="noopener">${icon("whatsapp")} راسلني واتساب</a>`;
+  $("#channels").innerHTML = channels.map(c =>
+    `<a class="channel" href="${esc(c.href)}"${extAttr(c)}><span class="chip">${icon(c.k)}</span><span><b>${esc(c.name)}</b>${sub(c)}</span><span class="arrow" aria-hidden="true">←</span></a>`).join("");
+  $("#footContact").innerHTML = channels.map(c => `<li><a href="${esc(c.href)}"${extAttr(c)}>${esc(c.name)}</a></li>`).join("");
+  $("#fabMenu").innerHTML = channels.map(c => `<a href="${esc(c.href)}"${extAttr(c)}><span class="chip" data-k="${c.k}">${icon(c.k)}</span>${esc(c.name)}</a>`).join("");
+
+  /* ---------- القائمة وزر الجوال ---------- */
+  const menuBtn = $("#menuBtn"), nav = $("#nav");
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  $$("#nav a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); }));
+
+  const fab = $("#fab"), fabBtn = $("#fabBtn");
+  fabBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    fabBtn.setAttribute("aria-expanded", fab.classList.toggle("open"));
+  });
+  document.addEventListener("click", e => { if (!fab.contains(e.target)) { fab.classList.remove("open"); fabBtn.setAttribute("aria-expanded", false); } });
+
+  /* ---------- الخدمات ---------- */
+  const svcIcons = {
+    motion: '<svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="5"/><path d="M13 12.5v7l6-3.5z" fill="currentColor"/><path d="M8 29h16"/></svg>',
+    support: '<svg viewBox="0 0 32 32"><path d="M20.5 5.5a6.5 6.5 0 0 0-8.3 8.3L4.5 21.5a2.8 2.8 0 0 0 4 4l7.7-7.7a6.5 6.5 0 0 0 8.3-8.3l-3.9 3.9-3.6-.4-.4-3.6z"/></svg>',
+    lens: '<svg viewBox="0 0 32 32"><path d="M10 5H7a2 2 0 0 0-2 2v3M22 5h3a2 2 0 0 1 2 2v3M10 27H7a2 2 0 0 1-2-2v-3M22 27h3a2 2 0 0 0 2-2v-3"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>'
+  };
+  $("#svcGrid").innerHTML = cfg.services.map(s => `
+    <article class="svc reveal">
+      <span class="svc-ico">${svcIcons[s.icon] || ""}</span>
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.desc)}</p>
+      <button class="btn btn-main" type="button" data-req="${esc(s.id)}">${esc(s.cta)}</button>
+    </article>`).join("");
+  $("#footServices").innerHTML = cfg.services.map(s => `<li><button type="button" data-req="${esc(s.id)}">${esc(s.title)}</button></li>`).join("");
+
+  /* ---------- نماذج الطلب ---------- */
+  const field = (sid, f) => {
+    const id = `${sid}-${f.id}`, req = f.required ? " required" : "";
+    const lab = `${esc(f.label)}${f.required ? "" : ' <span class="opt">(اختياري)</span>'}`;
+    const err = `<p class="err">هذا الحقل مطلوب</p>`;
+    if (f.type === "textarea") return `<div class="f"><label for="${id}">${lab}</label><textarea id="${id}" name="${f.id}"${req} placeholder="${esc(f.placeholder || "")}"></textarea>${err}</div>`;
+    if (f.type === "select") return `<div class="f"><label for="${id}">${lab}</label><select id="${id}" name="${f.id}"${req}><option value="">اختر…</option>${f.options.map(o => `<option>${esc(o)}</option>`).join("")}</select>${err}</div>`;
+    if (f.type === "radio") return `<div class="f"><fieldset><legend>${lab}</legend><div class="radios">${f.options.map((o, i) => `<label><input type="radio" id="${id}-${i}" name="${id}" value="${esc(o)}">${esc(o)}</label>`).join("")}</div></fieldset></div>`;
+    return `<div class="f"><label for="${id}">${lab}</label><input type="${f.type || "text"}" id="${id}" name="${f.id}"${req} placeholder="${esc(f.placeholder || "")}" ${f.attrs || ""}>${err}</div>`;
+  };
+  const common = s => ({
+    head: [
+      { id: "name", label: "الاسم", type: "text", required: true, attrs: 'autocomplete="name"' },
+      { id: "phone", label: "رقم الجوال", type: "tel", required: true, placeholder: "05XXXXXXXX", attrs: 'autocomplete="tel" inputmode="tel" dir="ltr"' },
+      { id: "email", label: "البريد الإلكتروني", type: "email", attrs: 'autocomplete="email" dir="ltr"' }
+    ],
+    desc: { id: "desc", label: "وصف الطلب", type: "textarea", required: s.descRequired !== false }
+  });
+  $("#forms").innerHTML = cfg.services.map(s => {
+    const c = common(s);
+    return `<form class="req" id="form-${s.id}" data-sid="${s.id}" novalidate>
+      ${c.head.map(f => field(s.id, f)).join("")}
+      ${s.fields.map(f => field(s.id, f)).join("")}
+      ${field(s.id, c.desc)}
+      <div class="f"><label for="${s.id}-file">صورة أو ملف <span class="opt">(اختياري)</span></label>
+        <input type="file" id="${s.id}-file" accept="image/*,video/*,.pdf,.zip">
+        <p class="hint">لا يُرفع الملف إلى الموقع؛ سنذكّرك بإرفاقه داخل محادثة واتساب بعد فتحها.</p></div>
+      <button class="btn btn-main" type="submit">${icon("whatsapp")} تجهيز الطلب وإرساله عبر واتساب</button>
+      <p class="hint" style="text-align:center;margin:0">لا نطلب أي كلمات مرور أو بيانات دخول.</p>
+    </form>`;
+  }).join("");
+
+  const dlg = $("#dlg"), done = $("#done");
+  let current = null, lastMsg = "";
+  const openReq = sid => {
+    const s = cfg.services.find(x => x.id === sid); if (!s) return;
+    current = s;
+    $("#dlgTitle").textContent = s.title;
+    $("#dlgIco").innerHTML = svcIcons[s.icon] || "";
+    $$(".req").forEach(f => f.classList.toggle("on", f.dataset.sid === sid));
+    done.classList.remove("on");
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+  };
+  const closeDlg = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
+  document.addEventListener("click", e => { const b = e.target.closest("[data-req]"); if (b) openReq(b.dataset.req); });
+  $("#dlgClose").addEventListener("click", closeDlg);
+  dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
+
+  const validPhone = v => { const d = v.replace(/[\s\-()]/g, ""); return /^(\+|00)?\d{9,15}$/.test(d); };
+
+  $$(".req").forEach(form => form.addEventListener("submit", e => {
+    e.preventDefault();
+    const s = cfg.services.find(x => x.id === form.dataset.sid);
+    let firstBad = null;
+    $$(".f", form).forEach(box => {
+      const el = $("input:not([type=radio]):not([type=file]),select,textarea", box);
+      if (!el) return;
+      const er = $(".err", box); if (er) er.textContent = "هذا الحقل مطلوب";
+      let bad = el.required && !el.value.trim();
+      if (!bad && el.type === "tel" && el.value.trim() && !validPhone(el.value)) { bad = true; $(".err", box).textContent = "اكتب رقم جوال صحيح"; }
+      if (!bad && el.type === "email" && el.value.trim() && !/^\S+@\S+\.\S+$/.test(el.value)) { bad = true; $(".err", box).textContent = "اكتب بريداً صحيحاً"; }
+      box.classList.toggle("bad", bad);
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    const val = id => {
+      const radio = $(`input[name="${s.id}-${id}"]:checked`, form);
+      if (radio) return radio.value;
+      const el = $(`#${s.id}-${id}`, form);
+      return el ? el.value.trim() : "";
+    };
+    const lines = [
+      `السلام عليكم، طلب خدمة جديد من موقع ${B.name}`,
+      ``,
+      `• الخدمة: ${s.title}`,
+      `• الاسم: ${val("name")}`,
+      `• الجوال: ${val("phone")}`
+    ];
+    if (val("email")) lines.push(`• البريد: ${val("email")}`);
+    s.fields.forEach(f => { const v = val(f.id); if (v) lines.push(`• ${f.label}: ${v}`); });
+    if (val("desc")) lines.push(`• وصف الطلب: ${val("desc")}`);
+    const file = $(`#${s.id}-file`, form).files[0];
+    if (file) lines.push(`• مرفق: سأرسل الملف (${file.name}) في هذه المحادثة`);
+    lastMsg = lines.join("\n");
+
+    $("#waSend").href = waLink(lastMsg);
+    const note = $("#fileNote");
+    note.hidden = !file;
+    if (file) note.textContent = `بعد فتح واتساب، أرفق الملف «${file.name}» داخل المحادثة.`;
+    $("#doneSeal").innerHTML = icon("whatsapp");
+    form.classList.remove("on");
+    done.classList.add("on");
+    dlg.scrollTop = 0;
+  }));
+  $$(".req input,.req select,.req textarea").forEach(el => el.addEventListener("input", () => el.closest(".f")?.classList.remove("bad")));
+
+  $("#editReq").addEventListener("click", () => { done.classList.remove("on"); $(`#form-${current.id}`).classList.add("on"); });
+  $("#waSend").addEventListener("click", () => setTimeout(() => {
+    const f = $(`#form-${current.id}`); f.reset(); $$(".f", f).forEach(b => b.classList.remove("bad"));
+  }, 400));
+  $("#copyMsg").addEventListener("click", async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(lastMsg); b.textContent = "تم النسخ ✓"; }
+    catch { b.textContent = "تعذّر النسخ"; }
+    setTimeout(() => b.textContent = "نسخ تفاصيل الطلب", 2000);
+  });
+
+  /* ---------- معرض الأعمال ---------- */
+  const cats = { all: "الكل", motion: "موشن جرافيك", design: "تصاميم إعلانية", lens: "عدسات سناب", tech: "مشاريع تقنية" };
+  const art = {
+    motion: '<rect x="70" y="120" width="160" height="110" rx="22" fill="none" stroke="#D4B278" stroke-width="3"/><path d="M135 152v46l40-23z" fill="#D4B278"/>',
+    design: '<rect x="80" y="90" width="140" height="180" rx="16" fill="#F7F2E8" opacity=".95"/><rect x="100" y="112" width="100" height="70" rx="10" fill="#D4B278"/><rect x="100" y="198" width="80" height="10" rx="5" fill="#0E3B43"/><rect x="100" y="218" width="56" height="10" rx="5" fill="#0E3B43" opacity=".5"/>',
+    lens: '<circle cx="150" cy="180" r="56" fill="none" stroke="#D4B278" stroke-width="3"/><circle cx="150" cy="180" r="14" fill="#D4B278"/><path d="M96 116h-16v16M204 116h16v16M96 244h-16v-16M204 244h16v-16" fill="none" stroke="#F7F2E8" stroke-width="4" stroke-linecap="round"/>',
+    tech: '<rect x="110" y="96" width="80" height="168" rx="18" fill="none" stroke="#D4B278" stroke-width="3"/><rect x="138" y="108" width="24" height="6" rx="3" fill="#D4B278"/><path d="M134 176l-14 12 14 12M166 176l14 12-14 12" fill="none" stroke="#F7F2E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  const placeholder = cat => `<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="375" fill="#0E3B43"/><circle cx="260" cy="40" r="120" fill="#145560"/><circle cx="20" cy="360" r="90" fill="none" stroke="#D4B278" stroke-opacity=".35"/>${art[cat] || art.design}</svg>`;
+  const works = cfg.portfolio;
+  const used = ["all", ...Object.keys(cats).filter(k => works.some(w => w.category === k))];
+  let filter = "all";
+  const renderWorks = () => {
+    $("#filters").innerHTML = used.map(k => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${cats[k]}</button>`).join("");
+    $("#workGrid").innerHTML = works.filter(w => filter === "all" || w.category === filter).map(w => {
+      const tag = w.link ? "a" : "div", href = w.link ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
+      return `<${tag} class="work"${href}>
+        <div class="work-media">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">` : placeholder(w.category)}${w.demo ? '<span class="badge">نموذج تجريبي</span>' : ""}</div>
+        <div class="work-body"><span>${esc(cats[w.category] || "")}</span><h3>${esc(w.title)}</h3></div>
+      </${tag}>`;
+    }).join("");
+  };
+  $("#demoNote").hidden = !works.some(w => w.demo);
+  $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderWorks(); } });
+  renderWorks();
+
+  /* ---------- ظهور ناعم عند التمرير ---------- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 }) : null;
+  $$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+}
