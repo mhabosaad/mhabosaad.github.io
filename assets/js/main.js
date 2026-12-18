@@ -191,13 +191,30 @@
   const renderWorks = () => {
     $("#filters").innerHTML = used.map(k => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${cats[k]}</button>`).join("");
     $("#workGrid").innerHTML = works.filter(w => filter === "all" || w.category === filter).map(w => {
-      const tag = w.link ? "a" : "div", href = w.link ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
-      return `<${tag} class="work"${href}>
-        <div class="work-media">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">` : placeholder(w.category)}${w.demo ? '<span class="badge">نموذج تجريبي</span>' : ""}</div>
+      const tag = w.video ? "button" : w.link ? "a" : "div";
+      const attr = w.video ? ` type="button" data-video="${esc(w.video)}" data-poster="${esc(w.image || "")}" data-title="${esc(w.title)}" aria-label="تشغيل: ${esc(w.title)}"`
+        : w.link ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
+      const play = w.video ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : "";
+      return `<${tag} class="work"${attr}>
+        <div class="work-media">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">` : placeholder(w.category)}${play}${w.demo ? '<span class="badge">نموذج تجريبي</span>' : ""}</div>
         <div class="work-body"><span>${esc(cats[w.category] || "")}</span><h3>${esc(w.title)}</h3></div>
       </${tag}>`;
     }).join("");
   };
+  // مشغّل الفيديو داخل الموقع
+  const vdlg = $("#vdlg"), vid = $("#vid");
+  $("#workGrid").addEventListener("click", e => {
+    const b = e.target.closest("[data-video]"); if (!b) return;
+    $("#vTitle").textContent = b.dataset.title;
+    vid.poster = b.dataset.poster; vid.src = b.dataset.video;
+    if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute("open", "");
+    vid.play().catch(() => {});
+  });
+  const closeV = () => { vid.pause(); vdlg.close ? vdlg.close() : vdlg.removeAttribute("open"); };
+  $("#vClose").addEventListener("click", closeV);
+  vdlg.addEventListener("click", e => { if (e.target === vdlg) closeV(); });
+  vdlg.addEventListener("close", () => vid.pause());
+
   $("#demoNote").hidden = !works.some(w => w.demo);
   $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderWorks(); } });
   renderWorks();

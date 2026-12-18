@@ -80,9 +80,12 @@ window.SITE_CONFIG = {
   /* معرض الأعمال
      لإضافة عمل حقيقي: انسخ عنصراً، غيّر البيانات، واجعل demo: false.
      image: مسار صورة داخل assets/img (مثال "assets/img/work-1.jpg")
+     video: مسار فيديو داخل assets/works يُشغَّل داخل الموقع (اختياري)
      link: رابط الفيديو أو العمل (اختياري)
      category: motion | design | lens | tech */
   portfolio: [
+    { title: "موشن جرافيك إعلاني لكوفي VERSITO", category: "motion",
+      image: "assets/works/versito-poster.jpg", video: "assets/works/versito-motion.mp4", link: "", demo: false },
     { title: "إعلان متحرك لمتجر إلكتروني", category: "motion", image: "", link: "", demo: true },
     { title: "تصميم إعلاني لإطلاق منتج", category: "design", image: "", link: "", demo: true },
     { title: "عدسة سناب لمناسبة تخرج", category: "lens", image: "", link: "", demo: true },
