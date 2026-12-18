@@ -124,8 +124,8 @@ img{max-width:100%;display:block}
 button.work{padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer;width:100%}
 .work{transition:transform .3s,border-color .3s}
 .work:hover{transform:translateY(-4px);border-color:var(--gold)}
-.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(14,59,67,.82);border:1.5px solid #D4B278;display:grid;place-items:center;transition:transform .3s}
-.play svg{width:26px;height:26px;fill:#D4B278;margin-left:4px}
+.play{position:absolute;bottom:12px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;background:rgba(14,59,67,.82);border:1.5px solid #D4B278;display:grid;place-items:center;transition:transform .3s}
+.work-media .play svg{position:static;inset:auto;width:20px;height:20px;fill:#D4B278;margin-left:4px}
 .work:hover .play{transform:scale(1.08)}
 .vdlg{width:min(420px,calc(100vw - 24px))}
 .vdlg video{display:block;width:100%;max-height:calc(100dvh - 120px);aspect-ratio:9/16;background:#000}
