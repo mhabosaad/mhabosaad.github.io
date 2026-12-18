@@ -90,6 +90,8 @@ window.SITE_CONFIG = {
       image: "assets/works/qilat-yom-poster.jpg", video: "assets/works/qilat-yom-motion.mp4", link: "", demo: false },
     { title: "موشن جرافيك إعلاني لـ Friends Donuts", category: "motion",
       image: "assets/works/friends-donuts-poster.jpg", video: "assets/works/friends-donuts-motion.mp4", link: "", demo: false },
+    { title: "موشن جرافيك إعلاني لكوفي عتيق", category: "motion",
+      image: "assets/works/ateeg-poster.jpg", video: "assets/works/ateeg-motion.mp4", link: "", demo: false },
     { title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
       image: "assets/works/maze-lens-poster.jpg", video: "assets/works/maze-lens.mp4", loop: true,
       link: "https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=78515e8d98e644d5bfa853fe078cbb2a&metadata=01",
