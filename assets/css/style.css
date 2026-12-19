@@ -209,6 +209,17 @@ button.work{padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer
   .fab-menu .chip{width:36px;height:36px}
 }
 
+/* ===== Welcome message ===== */
+.welcome{position:fixed;z-index:60;bottom:calc(24px + env(safe-area-inset-bottom));inset-inline-end:24px;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--gold);border-radius:22px;padding:22px 20px 20px;box-shadow:0 24px 50px -18px rgba(14,59,67,.45);display:grid;gap:14px;justify-items:center;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.welcome.show{opacity:1;transform:none}
+.welcome[hidden]{display:none}
+.welcome-ico{width:52px;height:52px;border-radius:50%;background:#FFFC00;color:#000;display:grid;place-items:center;box-shadow:0 0 0 5px var(--gold-soft)}
+.welcome-ico .ico{width:26px;height:26px}
+.welcome p{margin:0;padding-inline:20px;font:600 17px/1.6 var(--head);color:var(--ink);text-wrap:balance}
+.welcome .btn{width:100%;min-height:48px}
+.welcome-x{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+@media(max-width:899px){.welcome{inset-inline:16px;margin-inline:auto;bottom:calc(88px + env(safe-area-inset-bottom))}}
+
 /* ===== Request dialog ===== */
 dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:24px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
 dialog::backdrop{background:rgba(10,35,40,.55);backdrop-filter:blur(4px)}

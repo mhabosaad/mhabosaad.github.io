@@ -32,6 +32,15 @@ window.SITE_CONFIG = {
     whatsappGreeting: "السلام عليكم، تواصلت معك من موقع MHABOSAAD"
   },
 
+  // رسالة الترحيب التي تظهر للزائر عند دخول الموقع
+  welcome: {
+    enabled: true,            // اجعلها false لإيقاف الرسالة
+    text: "تشرفني إضافتك لحسابي في السناب شات",
+    button: "تابع",
+    delaySeconds: 1.5,        // بعد كم ثانية تظهر
+    hideDays: 7               // لا تظهر لنفس الزائر مرة ثانية قبل هذه المدة بعد إغلاقها
+  },
+
   services: [
     {
       id: "motion",

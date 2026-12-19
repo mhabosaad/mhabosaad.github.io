@@ -223,6 +223,30 @@
   $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderWorks(); } });
   renderWorks();
 
+  /* ---------- رسالة الترحيب ---------- */
+  const W = cfg.welcome, wb = $("#welcome");
+  if (W && W.enabled && C.snapchat && wb) {
+    const KEY = "mhabosaad-welcome-hidden-until";
+    let until = 0;
+    try { until = +localStorage.getItem(KEY) || 0; } catch {}
+    const dismiss = () => {
+      try { localStorage.setItem(KEY, Date.now() + (W.hideDays || 0) * 864e5); } catch {}
+      wb.classList.remove("show");
+      setTimeout(() => wb.hidden = true, 450);
+    };
+    if (Date.now() > until) {
+      $("#welcomeText").textContent = W.text;
+      const btn = $("#welcomeBtn");
+      btn.href = C.snapchat;
+      btn.textContent = W.button;
+      $("#welcomeIco").innerHTML = icon("snapchat");
+      btn.addEventListener("click", dismiss);
+      $("#welcomeX").addEventListener("click", dismiss);
+      addEventListener("keydown", e => { if (e.key === "Escape" && !wb.hidden) dismiss(); });
+      setTimeout(() => { wb.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => wb.classList.add("show"))); }, (W.delaySeconds || 0) * 1000);
+    }
+  }
+
   /* ---------- ظهور ناعم عند التمرير ---------- */
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 }) : null;
   $$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
