@@ -19,6 +19,7 @@
   ].filter(c => c.href && !/^tel:$/.test(c.href));
   const extAttr = c => c.ext ? ' target="_blank" rel="noopener"' : "";
   const chip = c => `<a class="chip" data-k="${c.k}" href="${esc(c.href)}"${extAttr(c)} aria-label="${esc(c.name)}">${icon(c.k)}</a>`;
+  const fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
   const sub = c => `<small${c.ltr ? ' class="ltr"' : ""}>${esc(c.sub)}</small>`;
 
   // العلامة
@@ -26,16 +27,16 @@
   if (B.logo) ["logoMark", "logoMark2"].forEach(id => $("#" + id).innerHTML = `<img src="${esc(B.logo)}" alt="شعار ${esc(B.name)}">`);
 
   // الأماكن التي تستخدم بيانات التواصل
-  $("#heroSocial").innerHTML = channels.map(chip).join("");
-  $("#footSocial").innerHTML = channels.map(chip).join("");
-  $("#phoneText").textContent = C.phoneDisplay;
-  $("#mainBtns").innerHTML =
+  fill("#heroSocial", channels.map(chip).join(""));
+  fill("#footSocial", channels.map(chip).join(""));
+  if ($("#phoneText")) $("#phoneText").textContent = C.phoneDisplay;
+  fill("#mainBtns",
     `<a class="btn btn-call" href="tel:${esc(C.phone)}">${icon("phone")} اتصال مباشر</a>` +
-    `<a class="btn btn-wa" href="${esc(waLink(C.whatsappGreeting))}" target="_blank" rel="noopener">${icon("whatsapp")} راسلني واتساب</a>`;
-  $("#channels").innerHTML = channels.map(c =>
-    `<a class="channel" href="${esc(c.href)}"${extAttr(c)}><span class="chip">${icon(c.k)}</span><span><b>${esc(c.name)}</b>${sub(c)}</span><span class="arrow" aria-hidden="true">←</span></a>`).join("");
-  $("#footContact").innerHTML = channels.map(c => `<li><a href="${esc(c.href)}"${extAttr(c)}>${esc(c.name)}</a></li>`).join("");
-  $("#fabMenu").innerHTML = channels.map(c => `<a href="${esc(c.href)}"${extAttr(c)}><span class="chip" data-k="${c.k}">${icon(c.k)}</span>${esc(c.name)}</a>`).join("");
+    `<a class="btn btn-wa" href="${esc(waLink(C.whatsappGreeting))}" target="_blank" rel="noopener">${icon("whatsapp")} راسلني واتساب</a>`);
+  fill("#channels", channels.map(c =>
+    `<a class="channel" href="${esc(c.href)}"${extAttr(c)}><span class="chip">${icon(c.k)}</span><span><b>${esc(c.name)}</b>${sub(c)}</span><span class="arrow" aria-hidden="true">←</span></a>`).join(""));
+  fill("#footContact", channels.map(c => `<li><a href="${esc(c.href)}"${extAttr(c)}>${esc(c.name)}</a></li>`).join(""));
+  fill("#fabMenu", channels.map(c => `<a href="${esc(c.href)}"${extAttr(c)}><span class="chip" data-k="${c.k}">${icon(c.k)}</span>${esc(c.name)}</a>`).join(""));
 
   /* ---------- القائمة وزر الجوال ---------- */
   const menuBtn = $("#menuBtn"), nav = $("#nav");
@@ -58,14 +59,14 @@
     support: '<svg viewBox="0 0 32 32"><path d="M20.5 5.5a6.5 6.5 0 0 0-8.3 8.3L4.5 21.5a2.8 2.8 0 0 0 4 4l7.7-7.7a6.5 6.5 0 0 0 8.3-8.3l-3.9 3.9-3.6-.4-.4-3.6z"/></svg>',
     lens: '<svg viewBox="0 0 32 32"><path d="M10 5H7a2 2 0 0 0-2 2v3M22 5h3a2 2 0 0 1 2 2v3M10 27H7a2 2 0 0 1-2-2v-3M22 27h3a2 2 0 0 0 2-2v-3"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>'
   };
-  $("#svcGrid").innerHTML = cfg.services.map(s => `
+  fill("#svcGrid", cfg.services.map(s => `
     <article class="svc reveal">
       <span class="svc-ico">${svcIcons[s.icon] || ""}</span>
       <h3>${esc(s.title)}</h3>
       <p>${esc(s.desc)}</p>
       <button class="btn btn-main" type="button" data-req="${esc(s.id)}">${esc(s.cta)}</button>
-    </article>`).join("");
-  $("#footServices").innerHTML = cfg.services.map(s => `<li><button type="button" data-req="${esc(s.id)}">${esc(s.title)}</button></li>`).join("");
+    </article>`).join(""));
+  fill("#footServices", cfg.services.map(s => `<li><button type="button" data-req="${esc(s.id)}">${esc(s.title)}</button></li>`).join(""));
 
   /* ---------- نماذج الطلب ---------- */
   const field = (sid, f) => {
@@ -176,6 +177,7 @@
     setTimeout(() => b.textContent = "نسخ تفاصيل الطلب", 2000);
   });
 
+  if ($("#workGrid")) {
   /* ---------- معرض الأعمال ---------- */
   const cats = { all: "الكل", motion: "موشن جرافيك", explainer: "فيديوهات تعريفية", design: "تصاميم إعلانية", lens: "عدسات سناب", tech: "مشاريع تقنية" };
   const art = {
@@ -222,6 +224,8 @@
   $("#demoNote").hidden = !works.some(w => w.demo);
   $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderWorks(); } });
   renderWorks();
+
+  }
 
   /* ---------- رسالة الترحيب ---------- */
   const W = cfg.welcome, wb = $("#welcome");
