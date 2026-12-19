@@ -34,6 +34,8 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -118,19 +120,33 @@
 </main>
 
 <dialog id="epDlg" class="ep-dlg" aria-labelledby="epDlgTitle">
-  <div class="dlg-head">
-    <div class="ep-dlg-t"><span id="epDlgNum">الحلقة</span><h3 id="epDlgTitle">الحلقة</h3></div>
-    <button class="x" id="epClose" aria-label="إغلاق والعودة للحلقات">×</button>
-  </div>
-  <div class="ep-stage" id="epStage"></div>
-  <div class="ep-dlg-body">
-    <p id="epDlgDesc"></p>
-    <a class="btn btn-main" id="epExt" href="#" target="_blank" rel="noopener" hidden>شاهد الحلقة</a>
-    <div class="ep-nav">
-      <button class="btn btn-ghost" id="epPrev" type="button"><span aria-hidden="true">→</span> <span class="w">الحلقة</span> السابقة</button>
-      <button class="btn btn-ghost" id="epNext" type="button"><span class="w">الحلقة</span> التالية <span aria-hidden="true">←</span></button>
+  <button class="x ep-x" id="epClose" aria-label="إغلاق والعودة للحلقات">×</button>
+  <div class="ep-layout">
+    <div class="ep-stage" id="epStage">
+      <div class="ep-frame"></div>
+      <div class="ep-over" id="epEnd" hidden>
+        <b id="epEndTitle">التالي</b>
+        <span id="epEndCount"></span>
+        <button class="btn btn-gold" id="epEndNext" type="button">شاهد الآن</button>
+        <button class="ep-link" id="epEndStay" type="button">البقاء هنا</button>
+      </div>
+      <div class="ep-over" id="epErr" hidden>
+        <b>تعذّر تشغيل الفيديو هنا</b>
+        <span>قد يكون التشغيل داخل المواقع غير متاح لهذا الفيديو حالياً.</span>
+        <a class="btn btn-gold" id="epErrLink" href="#" target="_blank" rel="noopener">مشاهدة على YouTube</a>
+      </div>
     </div>
-    <button class="ep-copy" id="epCopy" type="button">نسخ رابط الحلقة</button>
+    <div class="ep-info">
+      <span class="ep-count" id="epDlgNum">الحلقة</span>
+      <h3 id="epDlgTitle">الحلقة</h3>
+      <p id="epDlgDesc"></p>
+      <div class="ep-nav">
+        <button class="btn btn-ghost" id="epPrev" type="button"><span aria-hidden="true">→</span> <span id="epPrevTxt">الحلقة السابقة</span></button>
+        <button class="btn btn-main" id="epNext" type="button"><span id="epNextTxt">الحلقة التالية</span> <span aria-hidden="true">←</span></button>
+      </div>
+      <button class="btn btn-ghost ep-back" id="epBack" type="button">قائمة الحلقات</button>
+      <button class="ep-link" id="epCopy" type="button">نسخ رابط المشاهدة</button>
+    </div>
   </div>
 </dialog>
 
