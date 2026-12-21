@@ -149,7 +149,7 @@ button.work{padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer
 .about-brand img{width:clamp(140px,22vw,192px);height:auto;margin:0 auto;filter:drop-shadow(0 10px 22px rgba(14,59,67,.18))}
 .about-name{font:700 clamp(22px,3vw,28px) var(--head);letter-spacing:.06em;margin:22px 0 6px;color:var(--ink)}
 .about-tag{margin:0;color:var(--gold);font:600 17px/1.6 var(--head)}
-.about-text h2{font-size:clamp(28px,4.4vw,42px);margin-bottom:18px}
+.about-text h1,.about-text h2{font-size:clamp(28px,4.4vw,42px);margin-bottom:18px}
 .about-text p{margin:0 0 14px;font-size:17px;max-width:62ch}
 .about-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
 .about-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;transition:border-color .3s,transform .3s}
