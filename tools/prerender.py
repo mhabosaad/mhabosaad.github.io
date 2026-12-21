@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTAINERS = ["heroSocial", "svcGrid", "filters", "workGrid", "mainBtns", "channels",
               "footSocial", "footServices", "footContact", "fabMenu",
-              "csBar", "epGrid", "appsGrid", "csCover"]
+              "csBar", "epGrid", "appsGrid", "csCover", "revGrid"]
 MARK = re.compile(r'(\bid="(%s)"[^>]*>)<!--pr-->.*?<!--/pr-->' % "|".join(CONTAINERS), re.S)
 
 def pages():

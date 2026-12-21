@@ -223,6 +223,21 @@
     </div>
   </section>
 
+  <section class="sec reviews" id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="gold-line"></span>
+        <h2>آراء العملاء</h2>
+        <p>رأيك يهمني. إذا تعاملت معي في أي خدمة، شاركني تجربتك وتقييمك.</p>
+      </div>
+      <div class="rev-grid" id="revGrid"><!--pr--><!--/pr--></div>
+      <div class="rev-cta reveal">
+        <p id="revEmpty">كن أول من يشاركنا رأيه.</p>
+        <button class="btn btn-main" type="button" id="revOpen">اكتب رأيك</button>
+      </div>
+    </div>
+  </section>
+
   <section class="sec contact" id="contact">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -296,6 +311,38 @@
     <a class="btn btn-main" id="waSend" href="#" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
     <button class="btn btn-ghost" id="copyMsg" type="button">نسخ تفاصيل الطلب</button>
     <button class="btn btn-ghost" id="editReq" type="button">تعديل الطلب</button>
+  </div>
+</dialog>
+
+<dialog id="revDlg" aria-labelledby="revTitle">
+  <div class="dlg-head">
+    <span class="svc-ico"><svg viewBox="0 0 32 32"><path d="M16 4l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/></svg></span>
+    <p class="dlg-h" id="revTitle">اكتب رأيك</p>
+    <button class="x" id="revClose" aria-label="إغلاق">×</button>
+  </div>
+  <form class="req on" id="revForm" novalidate>
+    <div class="f"><label for="rev-name">الاسم</label><input type="text" id="rev-name" required autocomplete="name"><p class="err">هذا الحقل مطلوب</p></div>
+    <div class="f"><label for="rev-business">اسم النشاط أو المتجر <span class="opt">(اختياري)</span></label><input type="text" id="rev-business"></div>
+    <div class="f"><label for="rev-service">الخدمة التي تعاملت فيها معي</label><select id="rev-service" required><option value="">اختر…</option></select><p class="err">هذا الحقل مطلوب</p></div>
+    <div class="f"><fieldset><legend>تقييمك</legend>
+      <div class="stars" id="revStars">
+        <input type="radio" id="rev-r5" name="rev-rating" value="5"><label for="rev-r5" title="5 من 5">★</label>
+        <input type="radio" id="rev-r4" name="rev-rating" value="4"><label for="rev-r4" title="4 من 5">★</label>
+        <input type="radio" id="rev-r3" name="rev-rating" value="3"><label for="rev-r3" title="3 من 5">★</label>
+        <input type="radio" id="rev-r2" name="rev-rating" value="2"><label for="rev-r2" title="2 من 5">★</label>
+        <input type="radio" id="rev-r1" name="rev-rating" value="1"><label for="rev-r1" title="1 من 5">★</label>
+      </div><p class="err">اختر تقييماً</p></fieldset></div>
+    <div class="f"><label for="rev-text">رأيك</label><textarea id="rev-text" required placeholder="اكتب تجربتك مع الخدمة"></textarea><p class="err">هذا الحقل مطلوب</p></div>
+    <div class="f"><label class="check"><input type="checkbox" id="rev-consent"> أوافق على نشر رأيي واسمي في الموقع</label></div>
+    <button class="btn btn-main" type="submit">إرسال رأيي عبر واتساب</button>
+    <p class="hint" style="text-align:center;margin:0">يصلني رأيك على واتساب، ولا يُنشر في الموقع إلا بموافقتك.</p>
+  </form>
+  <div class="done" id="revDone">
+    <span class="seal" id="revSeal"></span>
+    <h4>شكراً لك!</h4>
+    <p>اضغط الزر لفتح واتساب برسالة فيها رأيك، ثم اضغط إرسال داخل المحادثة.</p>
+    <a class="btn btn-main" id="revSend" href="#" target="_blank" rel="noopener">إرسال الرأي عبر واتساب</a>
+    <button class="btn btn-ghost" id="revEdit" type="button">تعديل الرأي</button>
   </div>
 </dialog>
 

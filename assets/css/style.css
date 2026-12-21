@@ -419,3 +419,25 @@ dialog[open]{animation:pop .3s ease}
 }
 /* سطر تحت عنوان صفحة السلسلة: نفس أسلوب النص التعريفي الحالي */
 .cs-intro .cs-lead{font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:600px;margin:18px 0 0}
+
+/* ===== آراء العملاء ===== */
+.reviews{background:var(--bg2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rev-grid:empty{display:none}
+.rev{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.rev-stars{color:var(--gold);font-size:20px;letter-spacing:2px}
+.rev-stars .off{color:var(--line)}
+.rev blockquote{margin:0;color:var(--ink);flex:1}
+.rev figcaption b{display:block;font:600 16px var(--head)}
+.rev figcaption small{color:var(--muted);font-size:14px}
+.rev-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+.rev-cta p{margin:0;color:var(--muted)}
+.rev-cta p[hidden]{display:none}
+@media(max-width:899px){.rev-grid{grid-template-columns:minmax(0,1fr)}}
+.stars{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:34px;line-height:1;color:var(--line);cursor:pointer;padding:4px;margin:0;min-width:44px;text-align:center;transition:color .15s}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold)}
+.stars input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.f .check{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer;min-height:44px}
+.f .check input{width:20px;height:20px;accent-color:var(--petrol)}

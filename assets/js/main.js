@@ -116,7 +116,7 @@
     current = s;
     $("#dlgTitle").textContent = s.title;
     $("#dlgIco").innerHTML = svcIcons[s.icon] || "";
-    $$(".req").forEach(f => f.classList.toggle("on", f.dataset.sid === sid));
+    $$(".req[data-sid]").forEach(f => f.classList.toggle("on", f.dataset.sid === sid));
     done.classList.remove("on");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     dlg.scrollTop = 0;
@@ -128,7 +128,7 @@
 
   const validPhone = v => { const d = v.replace(/[\s\-()]/g, ""); return /^(\+|00)?\d{9,15}$/.test(d); };
 
-  $$(".req").forEach(form => form.addEventListener("submit", e => {
+  $$(".req[data-sid]").forEach(form => form.addEventListener("submit", e => {
     e.preventDefault();
     const s = cfg.services.find(x => x.id === form.dataset.sid);
     let firstBad = null;
@@ -234,6 +234,59 @@
   $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderWorks(); } });
   renderWorks();
 
+  }
+
+  /* ---------- آراء العملاء ---------- */
+  if ($("#reviews")) {
+    const T = cfg.testimonials || [];
+    const stars = n => `<span class="rev-stars" aria-label="التقييم ${n} من 5">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+    fill("#revGrid", T.map(t => `
+      <figure class="rev reveal">
+        ${t.rating ? stars(Math.max(1, Math.min(5, +t.rating))) : ""}
+        <blockquote>${esc(t.text)}</blockquote>
+        <figcaption><b>${esc(t.name)}</b>${t.business || t.service ? `<small>${esc([t.business, t.service].filter(Boolean).join(" — "))}</small>` : ""}</figcaption>
+      </figure>`).join(""));
+    $("#revEmpty").hidden = T.length > 0;
+
+    const rdlg = $("#revDlg"), rform = $("#revForm"), rdone = $("#revDone");
+    $("#rev-service").insertAdjacentHTML("beforeend",
+      cfg.services.filter(x => !x.link).map(x => `<option>${esc(x.title)}</option>`).join("") + "<option>أخرى</option>");
+    $("#revSeal").innerHTML = icon("whatsapp");
+    const ropen = () => { rform.classList.add("on"); rdone.classList.remove("on"); rdlg.showModal ? rdlg.showModal() : rdlg.setAttribute("open", ""); };
+    const rclose = () => rdlg.close ? rdlg.close() : rdlg.removeAttribute("open");
+    $("#revOpen").addEventListener("click", ropen);
+    $("#revClose").addEventListener("click", rclose);
+    rdlg.addEventListener("click", e => { if (e.target === rdlg) rclose(); });
+    rform.addEventListener("submit", e => {
+      e.preventDefault();
+      let first = null;
+      $$(".f", rform).forEach(box => {
+        const el = $("input[type=text],select,textarea", box);
+        let bad = false;
+        if (el && el.required && !el.value.trim()) bad = true;
+        if (box.querySelector("#revStars") && !$("input[name=rev-rating]:checked", rform)) bad = true;
+        box.classList.toggle("bad", bad);
+        if (bad && !first) first = el || $("#rev-r5");
+      });
+      if (first) { first.focus(); return; }
+      const v = id => $("#" + id).value.trim();
+      const rating = +$("input[name=rev-rating]:checked", rform).value;
+      const msg = [
+        `السلام عليكم، هذا رأيي في خدمات ${B.name}`,
+        ``,
+        `• الاسم: ${v("rev-name")}`,
+        v("rev-business") ? `• النشاط: ${v("rev-business")}` : "",
+        `• الخدمة: ${v("rev-service")}`,
+        `• التقييم: ${"★".repeat(rating)} (${rating} من 5)`,
+        `• الرأي: ${v("rev-text")}`,
+        `• النشر في الموقع: ${$("#rev-consent").checked ? "أوافق على نشر رأيي واسمي" : "لا أرغب في النشر"}`
+      ].filter(Boolean).join("\n");
+      $("#revSend").href = waLink(msg);
+      rform.classList.remove("on"); rdone.classList.add("on"); rdlg.scrollTop = 0;
+    });
+    $$("input,select,textarea", rform).forEach(el => el.addEventListener("input", () => el.closest(".f")?.classList.remove("bad")));
+    $("#revEdit").addEventListener("click", () => { rdone.classList.remove("on"); rform.classList.add("on"); });
+    $("#revSend").addEventListener("click", () => setTimeout(() => { rform.reset(); $$(".f", rform).forEach(b => b.classList.remove("bad")); }, 400));
   }
 
   /* ---------- رسالة الترحيب ---------- */
