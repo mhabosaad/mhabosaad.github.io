@@ -411,3 +411,11 @@ dialog[open]{animation:pop .3s ease}
 .hero h1 .h1-name{display:block}
 .foot .foot-bio{margin:-6px 0 18px;color:var(--muted);font-size:15px;line-height:1.7}
 .chip[data-k=youtube]:hover{background:#FF0000;color:#fff}
+/* الخدمات الخمس على الكمبيوتر: البطاقتان الأخيرتان في منتصف الصف الثاني (الجوال بدون تغيير) */
+@media(min-width:900px){
+  .svc-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .svc-grid .svc{grid-column:span 2}
+  .svc-grid .svc:nth-child(4):nth-last-child(2){grid-column:2 / span 2}
+}
+/* سطر تحت عنوان صفحة السلسلة: نفس أسلوب النص التعريفي الحالي */
+.cs-intro .cs-lead{font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:600px;margin:18px 0 0}
