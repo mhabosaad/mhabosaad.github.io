@@ -310,6 +310,14 @@
       $("#welcomeX").addEventListener("click", dismiss);
       addEventListener("keydown", e => { if (e.key === "Escape" && !wb.hidden) dismiss(); });
       setTimeout(() => { wb.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => wb.classList.add("show"))); }, (W.delaySeconds || 0) * 1000);
+      // عند نزول الزائر في الصفحة تختفي الرسالة حتى لا تغطي الأزرار (تظهر في الزيارة القادمة ما لم يغلقها)
+      const hideOnScroll = () => {
+        if (scrollY < 300 || wb.hidden) return;
+        removeEventListener("scroll", hideOnScroll);
+        wb.classList.remove("show");
+        setTimeout(() => wb.hidden = true, 450);
+      };
+      addEventListener("scroll", hideOnScroll, { passive: true });
     }
   }
 

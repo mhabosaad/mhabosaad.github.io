@@ -7,7 +7,7 @@
 ويمكن تشغيله يدوياً:  python3 tools/prerender.py
 يحتاج: pip install playwright && playwright install chromium
 """
-import asyncio, functools, http.server, os, re, sys, threading
+import asyncio, functools, hashlib, http.server, os, re, sys, threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +15,22 @@ CONTAINERS = ["heroSocial", "svcGrid", "filters", "workGrid", "mainBtns", "chann
               "footSocial", "footServices", "footContact", "fabMenu",
               "csBar", "epGrid", "appsGrid", "csCover", "revGrid"]
 MARK = re.compile(r'(\bid="(%s)"[^>]*>)<!--pr-->.*?<!--/pr-->' % "|".join(CONTAINERS), re.S)
+
+ASSET = re.compile(r'((?:href|src)=")(assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
+
+def version_assets():
+    """يضيف رقم نسخة (?v=) لملفات CSS وJS حسب محتواها، حتى يحمّل الزائر النسخة الجديدة فوراً بعد كل تحديث."""
+    changed = []
+    for f in sorted(ROOT.glob("*.html")):
+        src = f.read_text(encoding="utf-8")
+        def sub(m):
+            asset = ROOT / m.group(2)
+            if not asset.exists(): return m.group(0)
+            v = hashlib.sha1(asset.read_bytes()).hexdigest()[:8]
+            return f"{m.group(1)}{m.group(2)}?v={v}{m.group(3)}"
+        new = ASSET.sub(sub, src)
+        if new != src: f.write_text(new, encoding="utf-8"); changed.append(f.name)
+    print("asset versions:", ", ".join(changed) if changed else "no changes")
 
 def pages():
     out = []
@@ -70,3 +86,4 @@ async def run():
 
 if __name__ == "__main__":
     asyncio.run(run())
+    version_assets()
