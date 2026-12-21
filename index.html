@@ -230,7 +230,12 @@
         <h2>آراء العملاء</h2>
         <p>رأيك يهمني. إذا تعاملت معي في أي خدمة، شاركني تجربتك وتقييمك.</p>
       </div>
-      <div class="rev-grid" id="revGrid"><!--pr--><!--/pr--></div>
+      <div class="rev-grid" id="revGrid"><!--pr-->
+      <figure class="rev reveal">
+        <span class="rev-stars" aria-label="التقييم 5 من 5">★★★★★<span class="off"></span></span>
+        <blockquote>اشكرك تصميم بطل 🤙🏻</blockquote>
+        <figcaption><b>مشعل العنزي</b><small>تصميم إعلانات الموشن جرافيك</small></figcaption>
+      </figure><!--/pr--></div>
       <div class="rev-cta reveal">
         <p id="revEmpty">كن أول من يشاركنا رأيه.</p>
         <button class="btn btn-main" type="button" id="revOpen">اكتب رأيك</button>
@@ -355,7 +360,7 @@
   <div class="vfoot"><a class="btn btn-main" id="vLink" href="#" target="_blank" rel="noopener" hidden> فتح العمل</a></div>
 </dialog>
 
-<script src="assets/js/config.js?v=59868107"></script>
+<script src="assets/js/config.js?v=55cc1e15"></script>
 <script src="assets/js/icons.js?v=1ae97a1e"></script>
 <script src="assets/js/main.js?v=a1bd54a2"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
