@@ -15,7 +15,8 @@
     { k: "phone", name: "اتصال مباشر", sub: C.phoneDisplay, href: `tel:${C.phone}`, ltr: true },
     { k: "snapchat", name: "سناب شات", sub: C.snapchatHandle || "تابعني على سناب شات", href: C.snapchat, ext: true, ltr: !!C.snapchatHandle },
     { k: "tiktok", name: "تيك توك", sub: C.tiktokHandle || "تابعني على تيك توك", href: C.tiktok, ext: true, ltr: !!C.tiktokHandle },
-    { k: "instagram", name: "إنستغرام", sub: C.instagramHandle || "تابعني على إنستغرام", href: C.instagram, ext: true, ltr: !!C.instagramHandle }
+    { k: "instagram", name: "إنستغرام", sub: C.instagramHandle || "تابعني على إنستغرام", href: C.instagram, ext: true, ltr: !!C.instagramHandle },
+    { k: "youtube", name: "يوتيوب", sub: C.youtubeHandle || "تابعني على يوتيوب", href: C.youtube, ext: true, ltr: !!C.youtubeHandle }
   ].filter(c => c.href && !/^tel:$/.test(c.href));
   const extAttr = c => c.ext ? ' target="_blank" rel="noopener"' : "";
   const chip = c => `<a class="chip" data-k="${c.k}" href="${esc(c.href)}"${extAttr(c)} aria-label="${esc(c.name)}">${icon(c.k)}</a>`;
@@ -57,16 +58,24 @@
   const svcIcons = {
     motion: '<svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="5"/><path d="M13 12.5v7l6-3.5z" fill="currentColor"/><path d="M8 29h16"/></svg>',
     support: '<svg viewBox="0 0 32 32"><path d="M20.5 5.5a6.5 6.5 0 0 0-8.3 8.3L4.5 21.5a2.8 2.8 0 0 0 4 4l7.7-7.7a6.5 6.5 0 0 0 8.3-8.3l-3.9 3.9-3.6-.4-.4-3.6z"/></svg>',
-    lens: '<svg viewBox="0 0 32 32"><path d="M10 5H7a2 2 0 0 0-2 2v3M22 5h3a2 2 0 0 1 2 2v3M10 27H7a2 2 0 0 1-2-2v-3M22 27h3a2 2 0 0 0 2-2v-3"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>'
+    lens: '<svg viewBox="0 0 32 32"><path d="M10 5H7a2 2 0 0 0-2 2v3M22 5h3a2 2 0 0 1 2 2v3M10 27H7a2 2 0 0 1-2-2v-3M22 27h3a2 2 0 0 0 2-2v-3"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>',
+    design: '<svg viewBox="0 0 32 32"><path d="M16 4a12 12 0 1 0 0 24c1.7 0 2.6-1.2 2.6-2.5 0-.7-.3-1.3-.7-1.8-.4-.5-.7-1.1-.7-1.8 0-1.4 1.1-2.5 2.5-2.5h2.6A5.7 5.7 0 0 0 28 13.7C28 8.3 22.6 4 16 4z"/><circle cx="10" cy="14" r="1.6" fill="currentColor"/><circle cx="14" cy="9.5" r="1.6" fill="currentColor"/><circle cx="20" cy="9.5" r="1.6" fill="currentColor"/></svg>',
+    learn: '<svg viewBox="0 0 32 32"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v6c0 2 3.1 4 7 4s7-2 7-4v-6"/><path d="M29 12v7"/></svg>'
   };
+  // خدمة بزر رابط (مثل المحتوى التعليمي) أو بنموذج طلب
+  const svcBtn = s => s.link
+    ? `<a class="btn btn-main" href="${esc(s.link)}">${esc(s.cta)}</a>`
+    : `<button class="btn btn-main" type="button" data-req="${esc(s.id)}">${esc(s.cta)}</button>`;
   fill("#svcGrid", cfg.services.map(s => `
     <article class="svc reveal">
       <span class="svc-ico">${svcIcons[s.icon] || ""}</span>
       <h3>${esc(s.title)}</h3>
       <p>${esc(s.desc)}</p>
-      <button class="btn btn-main" type="button" data-req="${esc(s.id)}">${esc(s.cta)}</button>
+      ${svcBtn(s)}
     </article>`).join(""));
-  fill("#footServices", cfg.services.map(s => `<li><button type="button" data-req="${esc(s.id)}">${esc(s.title)}</button></li>`).join(""));
+  fill("#footServices", cfg.services.map(s => s.link
+    ? `<li><a href="${esc(s.link)}">${esc(s.title)}</a></li>`
+    : `<li><button type="button" data-req="${esc(s.id)}">${esc(s.title)}</button></li>`).join(""));
 
   /* ---------- نماذج الطلب ---------- */
   const field = (sid, f) => {
@@ -86,7 +95,7 @@
     ],
     desc: { id: "desc", label: "وصف الطلب", type: "textarea", required: s.descRequired !== false }
   });
-  $("#forms").innerHTML = cfg.services.map(s => {
+  $("#forms").innerHTML = cfg.services.filter(s => !s.link).map(s => {
     const c = common(s);
     return `<form class="req" id="form-${s.id}" data-sid="${s.id}" novalidate>
       ${c.head.map(f => field(s.id, f)).join("")}
@@ -199,7 +208,7 @@
         : w.link ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
       const play = w.video ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : "";
       return `<${tag} class="work"${attr}>
-        <div class="work-media">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">` : placeholder(w.category)}${play}${w.demo ? '<span class="badge">نموذج تجريبي</span>' : ""}</div>
+        <div class="work-media">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)} — من أعمال محمد المطرفي (MHABOSAAD)" loading="lazy">` : placeholder(w.category)}${play}${w.demo ? '<span class="badge">نموذج تجريبي</span>' : ""}</div>
         <div class="work-body"><span>${esc(cats[w.category] || "")}</span><h3>${esc(w.title)}</h3></div>
       </${tag}>`;
     }).join("");

@@ -407,3 +407,7 @@ dialog[open]{animation:pop .3s ease}
 .dlg-h{font-family:var(--head);font-weight:700;line-height:1.25;margin:0}
 .dlg-head .dlg-h{font-size:20px;flex:1}
 .ep-info .dlg-h{font-size:clamp(19px,2.4vw,24px);line-height:1.4}
+/* المرحلة 2: الاسم في العنوان الرئيسي (نفس خط ولون العنوان)، سطر التعريف في التذييل، ولون يوتيوب عند التمرير */
+.hero h1 .h1-name{display:block}
+.foot .foot-bio{margin:-6px 0 18px;color:var(--muted);font-size:15px;line-height:1.7}
+.chip[data-k=youtube]:hover{background:#FF0000;color:#fff}

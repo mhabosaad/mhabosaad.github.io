@@ -24,9 +24,11 @@ window.SITE_CONFIG = {
     snapchat: "https://snapchat.com/t/3v7Guxh5",
     tiktok: "https://www.tiktok.com/@mhabosaad?_r=1&_t=ZS-9CKu6Nl0YWy",
     instagram: "https://www.instagram.com/mhabosaad?avpt=MXVoZWljZ25mbzA2cg%3D%3D&utm_source=qr",
+    youtube: "https://www.youtube.com/@mhabosaad",
     // المعرّفات الظاهرة بجانب الروابط (اتركها فارغة إن لم ترد إظهارها)
     tiktokHandle: "@mhabosaad",
     instagramHandle: "@mhabosaad",
+    youtubeHandle: "@mhabosaad",
     snapchatHandle: "",
     // الرسالة الافتراضية عند فتح واتساب من أزرار التواصل
     whatsappGreeting: "السلام عليكم، تواصلت معك من موقع MHABOSAAD"
@@ -43,10 +45,23 @@ window.SITE_CONFIG = {
 
   services: [
     {
+      id: "lens",
+      icon: "lens",
+      title: "تصميم عدسات سناب شات والواقع المعزز",
+      desc: "عدسات تفاعلية لمناسبتك أو علامتك التجارية، من الفكرة والتصميم حتى نشرها على سناب شات، لتصل لجمهورك بطريقة يتفاعل معها ويشاركها.",
+      cta: "اطلب عدسة سناب شات",
+      fields: [
+        { id: "lensType", label: "نوع العدسة", type: "select", required: true,
+          options: ["عدسة مناسبة (زواج، تخرج، عيد…)", "عدسة علامة تجارية", "عدسة تفاعلية / لعبة", "أخرى"] },
+        { id: "lensIdea", label: "وصف الفكرة", type: "textarea", required: true },
+        { id: "refs", label: "هل توجد صور أو مراجع؟", type: "radio", options: ["نعم", "لا"] }
+      ]
+    },
+    {
       id: "motion",
       icon: "motion",
-      title: "موشن جرافيك إعلاني",
-      desc: "نحوّل فكرتك إلى فيديو إعلاني متحرك يجذب الانتباه ويقدم مشروعك بطريقة إبداعية.",
+      title: "تصميم إعلانات الموشن جرافيك",
+      desc: "فيديوهات إعلانية متحركة لمتجرك أو منتجك أو خدمتك، بفكرة واضحة وحركة احترافية تناسب منصات التواصل وتجذب الانتباه من الثواني الأولى.",
       cta: "اطلب موشن جرافيك",
       fields: [
         { id: "idea", label: "فكرة الإعلان", type: "textarea", required: true },
@@ -55,6 +70,27 @@ window.SITE_CONFIG = {
         { id: "voice", label: "هل يوجد تعليق صوتي؟", type: "radio", options: ["نعم", "لا", "أحتاج مساعدة"] },
         { id: "identity", label: "هل توجد هوية بصرية أو شعار؟", type: "radio", options: ["نعم", "لا"] }
       ]
+    },
+    {
+      id: "design",
+      icon: "design",
+      title: "التصميم والخدمات الإبداعية",
+      desc: "تصاميم إعلانية وهويات بصرية ومحتوى إطلاق المنتجات، بأسلوب نظيف ومتناسق يقدّم مشروعك بصورة احترافية.",
+      cta: "اطلب تصميماً",
+      fields: [
+        { id: "designType", label: "نوع التصميم", type: "select", required: true,
+          options: ["تصميم إعلاني", "هوية بصرية", "محتوى إطلاق منتج", "أخرى"] },
+        { id: "size", label: "المقاس أو المنصة", type: "text", placeholder: "مثال: سناب شات 9:16 أو منشور إنستغرام" },
+        { id: "brand", label: "هل توجد هوية بصرية أو شعار؟", type: "radio", options: ["نعم", "لا"] }
+      ]
+    },
+    {
+      id: "learn",
+      icon: "learn",
+      title: "المحتوى التعليمي التقني والذكاء الاصطناعي",
+      desc: "شروحات عملية بالعربي للذكاء الاصطناعي والتقنية، منها سلسلة تعليم Claude من 12 حلقة، وبرومبتات جاهزة تستخدمها مباشرة.",
+      cta: "شاهد سلسلة تعليم Claude",
+      link: "claude.html"   // خدمة تعليمية: الزر ينقل لصفحة السلسلة، بدون نموذج طلب
     },
     {
       id: "support",
@@ -69,19 +105,6 @@ window.SITE_CONFIG = {
         { id: "device", label: "نوع الجهاز أو التطبيق أو الموقع", type: "text", required: true,
           placeholder: "مثال: iPhone 15 أو تطبيق سناب شات" },
         { id: "details", label: "شرح المشكلة", type: "textarea", required: true }
-      ]
-    },
-    {
-      id: "lens",
-      icon: "lens",
-      title: "طلب عدسات سناب شات",
-      desc: "اطلب تصميم وتطوير عدسة سناب شات تناسب فكرتك أو مناسبتك أو علامتك التجارية.",
-      cta: "اطلب عدسة سناب شات",
-      fields: [
-        { id: "lensType", label: "نوع العدسة", type: "select", required: true,
-          options: ["عدسة مناسبة (زواج، تخرج، عيد…)", "عدسة علامة تجارية", "عدسة تفاعلية / لعبة", "أخرى"] },
-        { id: "lensIdea", label: "وصف الفكرة", type: "textarea", required: true },
-        { id: "refs", label: "هل توجد صور أو مراجع؟", type: "radio", options: ["نعم", "لا"] }
       ]
     }
   ],
@@ -110,12 +133,6 @@ window.SITE_CONFIG = {
     { title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
       image: "assets/works/maze-lens-poster.jpg", video: "assets/works/maze-lens.mp4", loop: true,
       link: "https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=78515e8d98e644d5bfa853fe078cbb2a&metadata=01",
-      linkLabel: "جرّب العدسة في سناب شات", demo: false },
-    { title: "إعلان متحرك لمتجر إلكتروني", category: "motion", image: "", link: "", demo: true },
-    { title: "تصميم إعلاني لإطلاق منتج", category: "design", image: "", link: "", demo: true },
-    { title: "عدسة سناب لمناسبة تخرج", category: "lens", image: "", link: "", demo: true },
-    { title: "ضبط وتجهيز أجهزة فريق عمل", category: "tech", image: "", link: "", demo: true },
-    { title: "فيديو تعريفي لخدمة رقمية", category: "motion", image: "", link: "", demo: true },
-    { title: "عدسة تفاعلية لعلامة تجارية", category: "lens", image: "", link: "", demo: true }
+      linkLabel: "جرّب العدسة في سناب شات", demo: false }
   ]
 };
