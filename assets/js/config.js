@@ -140,6 +140,8 @@ window.SITE_CONFIG = {
       image: "assets/works/naqwat-alzayt-poster.jpg", video: "assets/works/naqwat-alzayt-motion.mp4", link: "", demo: false },
     { title: "فيديو إعلاني لمطعم سيلين", category: "motion",
       image: "assets/works/celine-restaurant-poster.jpg", video: "assets/works/celine-restaurant-ad.mp4", link: "", demo: false },
+    { title: "فيديو إعلاني لمؤسسة ركن يزن لحرث الأراضي البعلية", category: "motion",
+      image: "assets/works/rukn-yazan-poster.jpg", video: "assets/works/rukn-yazan-ad.mp4", link: "", demo: false },
     { title: "تصميم إعلاني لإطلاق تطبيق تاسكر", category: "design",
       image: "assets/works/tasker-poster.jpg", video: "assets/works/tasker-launch.mp4", link: "", demo: false },
     { title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
