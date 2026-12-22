@@ -142,6 +142,8 @@ window.SITE_CONFIG = {
       image: "assets/works/celine-restaurant-poster.jpg", video: "assets/works/celine-restaurant-ad.mp4", link: "", demo: false },
     { title: "فيديو إعلاني لمؤسسة ركن يزن لحرث الأراضي البعلية", category: "motion",
       image: "assets/works/rukn-yazan-poster.jpg", video: "assets/works/rukn-yazan-ad.mp4", link: "", demo: false },
+    { title: "فيديو تشويقي للمدرسة الثانوية الرابعة عشرة للبنات بعرعر", category: "motion",
+      image: "assets/works/school14-poster.jpg", video: "assets/works/school14-teaser.mp4", link: "", demo: false },
     { title: "تصميم إعلاني لإطلاق تطبيق تاسكر", category: "design",
       image: "assets/works/tasker-poster.jpg", video: "assets/works/tasker-launch.mp4", link: "", demo: false },
     { title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
