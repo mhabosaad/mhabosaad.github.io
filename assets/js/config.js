@@ -106,6 +106,34 @@ window.SITE_CONFIG = {
           placeholder: "مثال: iPhone 15 أو تطبيق سناب شات" },
         { id: "details", label: "شرح المشكلة", type: "textarea", required: true }
       ]
+    },
+    {
+      id: "arar",
+      icon: "promo",
+      title: "الترويج الإعلاني عبر سناب شات",
+      desc: "نوصل إعلان مطعمك أو متجرك أو حسابك أو موقعك إلى جمهور مدينة عرعر، بثلاث باقات مدة كل منها 5 أيام تبدأ من 300 ريال.",
+      cta: "شاهد الباقات والأسعار",
+      page: "snapchat-ads-arar.html", // زر البطاقة ينقل لصفحة الخدمة، والنموذج يُفتح من أزرار الباقات
+      nameLabel: "الاسم الكامل",
+      noEmail: true,
+      descLabel: "وصف مختصر للإعلان",
+      fileLabel: "صورة أو فيديو الإعلان",
+      filePreview: true,
+      fields: [
+        { id: "adType", label: "نوع الإعلان", type: "select", required: true,
+          options: ["مطعم", "مقهى", "متجر", "حساب سناب شات", "موقع إلكتروني", "منتج", "خدمة أخرى"] },
+        { id: "business", label: "اسم النشاط التجاري", type: "text", required: true },
+        { id: "link", label: "رابط الحساب أو الموقع", type: "text", attrs: 'dir="ltr" inputmode="url" autocapitalize="none"' }
+      ],
+      // الباقات: عدّل السعر والعدد هنا فتتحدث البطاقات والنموذج ورسالة واتساب.
+      // views هدف تسويقي مقترح وليس رقماً مضموناً.
+      // عند تعديلها عدّل أيضاً النص والبيانات المنظمة في snapchat-ads-arar.html
+      packages: [
+        { id: "basic", name: "الباقة الأساسية", views: 30000, price: 300, days: 5, note: "بداية مناسبة للتعريف بنشاطك أو تجربة الإعلان لأول مرة." },
+        { id: "medium", name: "الباقة المتوسطة", views: 60000, price: 600, days: 5, note: "هدف ظهور أعلى خلال نفس المدة، تناسب عرضاً أو منتجاً جديداً." },
+        { id: "pro", name: "الباقة الاحترافية", views: 90000, price: 900, days: 5, note: "أعلى هدف ظهور بين الباقات، تناسب الافتتاحات والمواسم." }
+      ],
+      terms: { label: "قرأت شروط الخدمة وأوافق عليها", link: "snapchat-ads-arar.html#terms" }
     }
   ],
 

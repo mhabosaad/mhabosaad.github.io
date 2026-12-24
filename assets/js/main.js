@@ -60,11 +60,12 @@
     support: '<svg viewBox="0 0 32 32"><path d="M20.5 5.5a6.5 6.5 0 0 0-8.3 8.3L4.5 21.5a2.8 2.8 0 0 0 4 4l7.7-7.7a6.5 6.5 0 0 0 8.3-8.3l-3.9 3.9-3.6-.4-.4-3.6z"/></svg>',
     lens: '<svg viewBox="0 0 32 32"><path d="M10 5H7a2 2 0 0 0-2 2v3M22 5h3a2 2 0 0 1 2 2v3M10 27H7a2 2 0 0 1-2-2v-3M22 27h3a2 2 0 0 0 2-2v-3"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>',
     design: '<svg viewBox="0 0 32 32"><path d="M16 4a12 12 0 1 0 0 24c1.7 0 2.6-1.2 2.6-2.5 0-.7-.3-1.3-.7-1.8-.4-.5-.7-1.1-.7-1.8 0-1.4 1.1-2.5 2.5-2.5h2.6A5.7 5.7 0 0 0 28 13.7C28 8.3 22.6 4 16 4z"/><circle cx="10" cy="14" r="1.6" fill="currentColor"/><circle cx="14" cy="9.5" r="1.6" fill="currentColor"/><circle cx="20" cy="9.5" r="1.6" fill="currentColor"/></svg>',
-    learn: '<svg viewBox="0 0 32 32"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v6c0 2 3.1 4 7 4s7-2 7-4v-6"/><path d="M29 12v7"/></svg>'
+    learn: '<svg viewBox="0 0 32 32"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v6c0 2 3.1 4 7 4s7-2 7-4v-6"/><path d="M29 12v7"/></svg>',
+    promo: '<svg viewBox="0 0 32 32"><path d="M5 13v6h4l11 6V7L9 13z"/><path d="M10 19l2 7h3l-1.6-5.2"/><path d="M24 12.5a5 5 0 0 1 0 7M27 9.5a9.4 9.4 0 0 1 0 13"/></svg>'
   };
   // خدمة بزر رابط (مثل المحتوى التعليمي) أو بنموذج طلب
-  const svcBtn = s => s.link
-    ? `<a class="btn btn-main" href="${esc(s.link)}">${esc(s.cta)}</a>`
+  const svcBtn = s => s.link || s.page
+    ? `<a class="btn btn-main" href="${esc(s.link || s.page)}">${esc(s.cta)}</a>`
     : `<button class="btn btn-main" type="button" data-req="${esc(s.id)}">${esc(s.cta)}</button>`;
   fill("#svcGrid", cfg.services.map(s => `
     <article class="svc reveal">
@@ -73,9 +74,22 @@
       <p>${esc(s.desc)}</p>
       ${svcBtn(s)}
     </article>`).join(""));
-  fill("#footServices", cfg.services.map(s => s.link
-    ? `<li><a href="${esc(s.link)}">${esc(s.title)}</a></li>`
+  fill("#footServices", cfg.services.map(s => s.link || s.page
+    ? `<li><a href="${esc(s.link || s.page)}">${esc(s.title)}</a></li>`
     : `<li><button type="button" data-req="${esc(s.id)}">${esc(s.title)}</button></li>`).join(""));
+
+  /* ---------- باقات الترويج ---------- */
+  const num = n => Number(n).toLocaleString("en-US");
+  const pkgText = p => `${p.name}: ${num(p.views)} مشاهدة مستهدفة، ${num(p.price)} ريال، ${p.days} أيام`;
+  cfg.services.filter(s => s.packages).forEach(s => fill("#pkgGrid", s.packages.map(p => `
+    <article class="pkg reveal">
+      <h3>${esc(p.name)}</h3>
+      <p class="pkg-price"><b>${num(p.price)}</b> ريال</p>
+      <p class="pkg-views"><b>${num(p.views)}</b> مشاهدة إعلانية مستهدفة</p>
+      <ul><li>المدة: ${p.days} أيام</li><li>المعدل المستهدف: ${num(p.views / p.days)} يومياً</li><li>الاستهداف: مدينة عرعر</li></ul>
+      <p class="pkg-note">${esc(p.note)}</p>
+      <button class="btn btn-main" type="button" data-req="${esc(s.id)}" data-pkg="${esc(pkgText(p))}" aria-label="اطلب الخدمة الآن: ${esc(p.name)}">اطلب الخدمة الآن</button>
+    </article>`).join("")));
 
   /* ---------- نماذج الطلب ---------- */
   const field = (sid, f) => {
@@ -89,11 +103,11 @@
   };
   const common = s => ({
     head: [
-      { id: "name", label: "الاسم", type: "text", required: true, attrs: 'autocomplete="name"' },
+      { id: "name", label: s.nameLabel || "الاسم", type: "text", required: true, attrs: 'autocomplete="name"' },
       { id: "phone", label: "رقم الجوال", type: "tel", required: true, placeholder: "05XXXXXXXX", attrs: 'autocomplete="tel" inputmode="tel" dir="ltr"' },
       { id: "email", label: "البريد الإلكتروني", type: "email", attrs: 'autocomplete="email" dir="ltr"' }
-    ],
-    desc: { id: "desc", label: "وصف الطلب", type: "textarea", required: s.descRequired !== false }
+    ].filter(f => !(s.noEmail && f.id === "email")),
+    desc: { id: "desc", label: s.descLabel || "وصف الطلب", type: "textarea", required: s.descRequired !== false }
   });
   $("#forms").innerHTML = cfg.services.filter(s => !s.link).map(s => {
     const c = common(s);
@@ -101,9 +115,11 @@
       ${c.head.map(f => field(s.id, f)).join("")}
       ${s.fields.map(f => field(s.id, f)).join("")}
       ${field(s.id, c.desc)}
-      <div class="f"><label for="${s.id}-file">صورة أو ملف <span class="opt">(اختياري)</span></label>
-        <input type="file" id="${s.id}-file" accept="image/*,video/*,.pdf,.zip">
-        <p class="hint">لا يُرفع الملف إلى الموقع؛ سنذكّرك بإرفاقه داخل محادثة واتساب بعد فتحها.</p></div>
+      <div class="f"><label for="${s.id}-file">${esc(s.fileLabel || "صورة أو ملف")} <span class="opt">(اختياري)</span></label>
+        <input type="file" id="${s.id}-file" accept="image/*,video/*${s.filePreview ? "" : ",.pdf,.zip"}">
+        <p class="hint">لا يُرفع الملف إلى الموقع؛ سنذكّرك بإرفاقه داخل محادثة واتساب بعد فتحها.</p>${s.filePreview ? `<div class="f-prev" id="${s.id}-prev" hidden></div>` : ""}</div>
+      ${s.packages ? field(s.id, { id: "pkg", label: "الباقة المطلوبة", type: "select", required: true, options: s.packages.map(pkgText) }) : ""}
+      ${s.terms ? `<div class="f"><label class="check"><input type="checkbox" id="${s.id}-terms" required><span>${esc(s.terms.label)}</span></label><p class="err"></p><a class="terms-link" href="${esc(s.terms.link)}" target="_blank" rel="noopener">اقرأ الشروط</a></div>` : ""}
       <button class="btn btn-main" type="submit">${icon("whatsapp")} تجهيز الطلب وإرساله عبر واتساب</button>
       <p class="hint" style="text-align:center;margin:0">لا نطلب أي كلمات مرور أو بيانات دخول.</p>
     </form>`;
@@ -122,11 +138,15 @@
     dlg.scrollTop = 0;
   };
   const closeDlg = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
-  document.addEventListener("click", e => { const b = e.target.closest("[data-req]"); if (b) openReq(b.dataset.req); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-req]"); if (!b) return;
+    openReq(b.dataset.req);
+    const sel = b.dataset.pkg && $(`#${b.dataset.req}-pkg`);
+    if (sel) { sel.value = b.dataset.pkg; sel.closest(".f").classList.remove("bad"); }
+  });
   $("#dlgClose").addEventListener("click", closeDlg);
   dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
 
-  const validPhone = v => { const d = v.replace(/[\s\-()]/g, ""); return /^(\+|00)?\d{9,15}$/.test(d); };
+  const validPhone = v => { const d = v.replace(/[٠-٩]/g, x => "٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/[\s\-()]/g, ""); return /^(\+|00)?\d{9,15}$/.test(d); };
 
   $$(".req[data-sid]").forEach(form => form.addEventListener("submit", e => {
     e.preventDefault();
@@ -137,6 +157,7 @@
       if (!el) return;
       const er = $(".err", box); if (er) er.textContent = "هذا الحقل مطلوب";
       let bad = el.required && !el.value.trim();
+      if (el.type === "checkbox") { bad = el.required && !el.checked; if (er) er.textContent = "يلزم الموافقة على الشروط"; }
       if (!bad && el.type === "tel" && el.value.trim() && !validPhone(el.value)) { bad = true; $(".err", box).textContent = "اكتب رقم جوال صحيح"; }
       if (!bad && el.type === "email" && el.value.trim() && !/^\S+@\S+\.\S+$/.test(el.value)) { bad = true; $(".err", box).textContent = "اكتب بريداً صحيحاً"; }
       box.classList.toggle("bad", bad);
@@ -159,7 +180,9 @@
     ];
     if (val("email")) lines.push(`• البريد: ${val("email")}`);
     s.fields.forEach(f => { const v = val(f.id); if (v) lines.push(`• ${f.label}: ${v}`); });
-    if (val("desc")) lines.push(`• وصف الطلب: ${val("desc")}`);
+    if (val("desc")) lines.push(`• ${s.descLabel || "وصف الطلب"}: ${val("desc")}`);
+    if (s.packages) lines.push(`• الباقة المطلوبة: ${val("pkg")}`);
+    if (s.terms) lines.push(`• شروط الخدمة: موافق عليها`);
     const file = $(`#${s.id}-file`, form).files[0];
     if (file) lines.push(`• مرفق: سأرسل الملف (${file.name}) في هذه المحادثة`);
     lastMsg = lines.join("\n");
@@ -174,6 +197,27 @@
     dlg.scrollTop = 0;
   }));
   $$(".req input,.req select,.req textarea").forEach(el => el.addEventListener("input", () => el.closest(".f")?.classList.remove("bad")));
+
+  // معاينة الصورة أو الفيديو على جهاز العميل فقط (لا يُرفع شيء إلى الموقع)
+  cfg.services.filter(s => s.filePreview).forEach(s => {
+    const inp = $(`#${s.id}-file`), box = $(`#${s.id}-prev`);
+    let url = "";
+    const clear = () => { if (url) URL.revokeObjectURL(url); url = ""; box.replaceChildren(); box.hidden = true; };
+    inp.addEventListener("change", () => {
+      clear();
+      const file = inp.files[0]; if (!file) return;
+      const kind = file.type.startsWith("image/") ? "img" : file.type.startsWith("video/") ? "video" : "";
+      const cap = document.createElement("p");
+      if (!kind) { inp.value = ""; cap.textContent = "اختر صورة أو فيديو فقط."; box.append(cap); box.hidden = false; return; }
+      url = URL.createObjectURL(file);
+      const el = document.createElement(kind);
+      if (kind === "video") { el.controls = true; el.playsInline = true; el.muted = true; } else el.alt = "معاينة ملف الإعلان";
+      el.src = url;
+      cap.textContent = `${file.name} (${(file.size / 1048576).toFixed(1)} MB)`;
+      box.append(el, cap); box.hidden = false;
+    });
+    $(`#form-${s.id}`).addEventListener("reset", clear);
+  });
 
   $("#editReq").addEventListener("click", () => { done.classList.remove("on"); $(`#form-${current.id}`).classList.add("on"); });
   $("#waSend").addEventListener("click", () => setTimeout(() => {
@@ -287,6 +331,20 @@
     $$("input,select,textarea", rform).forEach(el => el.addEventListener("input", () => el.closest(".f")?.classList.remove("bad")));
     $("#revEdit").addEventListener("click", () => { rdone.classList.remove("on"); rform.classList.add("on"); });
     $("#revSend").addEventListener("click", () => setTimeout(() => { rform.reset(); $$(".f", rform).forEach(b => b.classList.remove("bad")); }, 400));
+  }
+
+  /* ---------- تكبير صورة الباقات ---------- */
+  if ($("#zoomDlg")) {
+    const z = $("#zoomDlg"), zb = $("#zoomBox"), zi = $("#zoomImg");
+    $("#zoomOpen").addEventListener("click", () => { zb.classList.remove("full"); z.showModal ? z.showModal() : z.setAttribute("open", ""); });
+    $("#zoomClose").addEventListener("click", () => z.close ? z.close() : z.removeAttribute("open"));
+    zi.addEventListener("click", e => {
+      const r = zi.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      if (zb.classList.toggle("full")) {
+        const n = zi.getBoundingClientRect(), b = zb.getBoundingClientRect();
+        zb.scrollBy(n.left + n.width * fx - (b.left + b.width / 2), n.top + n.height * fy - (b.top + b.height / 2));
+      }
+    });
   }
 
   /* ---------- رسالة الترحيب ---------- */

@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTAINERS = ["heroSocial", "svcGrid", "filters", "workGrid", "mainBtns", "channels",
               "footSocial", "footServices", "footContact", "fabMenu",
-              "csBar", "epGrid", "appsGrid", "csCover", "revGrid"]
+              "csBar", "epGrid", "appsGrid", "csCover", "revGrid", "pkgGrid"]
 MARK = re.compile(r'(\bid="(%s)"[^>]*>)<!--pr-->.*?<!--/pr-->' % "|".join(CONTAINERS), re.S)
 
 ASSET = re.compile(r'((?:href|src)=")(assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
