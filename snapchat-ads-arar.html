@@ -78,7 +78,7 @@
           {
             "@type": "Offer",
             "name": "الباقة الأساسية",
-            "description": "30,000 مشاهدة إعلانية مستهدفة (هدف مقترح غير مضمون) لمدة 5 أيام في مدينة عرعر.",
+            "description": "30,000 مشاهدة إعلانية مستهدفة (هدف مقترح غير مضمون) لمدة 5 أيام في مدينة عرعر. مع فيديو موشن جرافيك إعلاني واحد مجاناً.",
             "price": "300",
             "priceCurrency": "SAR",
             "url": "https://mhabosaad.github.io/snapchat-ads-arar.html#packages"
@@ -86,7 +86,7 @@
           {
             "@type": "Offer",
             "name": "الباقة المتوسطة",
-            "description": "60,000 مشاهدة إعلانية مستهدفة (هدف مقترح غير مضمون) لمدة 5 أيام في مدينة عرعر.",
+            "description": "60,000 مشاهدة إعلانية مستهدفة (هدف مقترح غير مضمون) لمدة 5 أيام في مدينة عرعر. مع فيديو موشن جرافيك إعلاني واحد مجاناً.",
             "price": "600",
             "priceCurrency": "SAR",
             "url": "https://mhabosaad.github.io/snapchat-ads-arar.html#packages"
@@ -94,7 +94,7 @@
           {
             "@type": "Offer",
             "name": "الباقة الاحترافية",
-            "description": "90,000 مشاهدة إعلانية مستهدفة (هدف مقترح غير مضمون) لمدة 5 أيام في مدينة عرعر.",
+            "description": "90,000 مشاهدة إعلانية مستهدفة (هدف مقترح غير مضمون) لمدة 5 أيام في مدينة عرعر. مع فيديو موشن جرافيك إعلاني واحد مجاناً.",
             "price": "900",
             "priceCurrency": "SAR",
             "url": "https://mhabosaad.github.io/snapchat-ads-arar.html#packages"
@@ -107,6 +107,22 @@
       "@id": "https://mhabosaad.github.io/snapchat-ads-arar.html#faq",
       "inLanguage": "ar",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما الهدية المجانية مع الباقة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فيديو موشن جرافيك إعلاني واحد مع كل طلب باقة، وهو إعلان تجاري قصير مناسب للنشر في سناب شات. العرض يشمل الباقات الثلاث."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ماذا أرسل لإعداد الفيديو المجاني؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شعار نشاطك وصوره والمعلومات التي تريد ظهورها. حددها في نموذج الطلب، ثم أرسل الملفات داخل محادثة واتساب."
+          }
+        },
         {
           "@type": "Question",
           "name": "هل عدد المشاهدات مضمون؟",
@@ -160,7 +176,7 @@
           "name": "ليس لدي إعلان جاهز، ماذا أفعل؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "يمكنك طلب تصميم الإعلان كخدمة مستقلة من قسم الخدمات في الموقع، ثم طلب الترويج له."
+            "text": "مع كل باقة فيديو موشن جرافيك إعلاني مجاني. أرسل لنا شعارك وصورك ومعلومات نشاطك، ونعدّه لك."
           }
         }
       ]
@@ -191,7 +207,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=a30ff996">
+<link rel="stylesheet" href="assets/css/style.css?v=a4f1b5d3">
 </head>
 <body>
 
@@ -219,6 +235,7 @@
       <a class="back" href="index.html"><span aria-hidden="true">→</span> العودة للرئيسية</a>
       <div class="ar-hero-grid">
         <div class="ar-text reveal">
+          <div id="offerPill"><!--pr--><a class="offer-pill" href="#packages"><span aria-hidden="true">🎁</span> فيديو موشن جرافيك مجاناً مع كل باقة</a><!--/pr--></div>
           <h1>الترويج الإعلاني عبر سناب شات <span>مدينة عرعر</span></h1>
           <p>هل لديك مطعم أو متجر أو مشروع تجاري أو حساب أو موقع إلكتروني وتريد الوصول إلى جمهور مدينة عرعر؟</p>
           <p>نوفر لك خدمة الترويج الإعلاني عبر سناب شات، لمساعدة الأنشطة التجارية وأصحاب المشاريع على الوصول إلى جمهور محلي داخل مدينة عرعر.</p>
@@ -245,27 +262,40 @@
         <h2>الباقات والأسعار</h2>
         <p>ثلاث باقات لمدة 5 أيام، والاستهداف داخل مدينة عرعر فقط.</p>
       </div>
+      <div id="offerBox"><!--pr-->
+    <div class="offer reveal">
+      <span class="offer-gift" aria-hidden="true">🎁</span>
+      <div class="offer-text">
+        <h3>اطلب أي باقة ترويج واحصل على فيديو موشن جرافيك إعلاني مجاناً!</h3>
+        <ul><li>العرض يشمل الباقات الثلاث.</li><li>فيديو موشن جرافيك إعلاني واحد مع كل طلب باقة.</li><li>إعلان تجاري قصير مناسب للنشر في سناب شات.</li><li>مدة الترويج 5 أيام داخل مدينة عرعر.</li></ul>
+        
+      </div>
+      <button class="btn offer-btn" type="button" data-req="arar">اطلب واحصل على الهدية</button>
+    </div><!--/pr--></div>
       <div class="pkg-grid" id="pkgGrid"><!--pr-->
     <article class="pkg reveal">
-      <h3>الباقة الأساسية</h3>
+      <div class="pkg-top"><h3>الباقة الأساسية</h3><span class="pkg-badge"><span aria-hidden="true">🎁</span> هدية</span></div>
       <p class="pkg-price"><b>300</b> ريال</p>
       <p class="pkg-views"><b>30,000</b> مشاهدة إعلانية مستهدفة</p>
+      <p class="pkg-gift"><span aria-hidden="true">🎁</span> فيديو موشن جرافيك مجاناً</p>
       <ul><li>المدة: 5 أيام</li><li>المعدل المستهدف: 6,000 يومياً</li><li>الاستهداف: مدينة عرعر</li></ul>
       <p class="pkg-note">بداية مناسبة للتعريف بنشاطك أو تجربة الإعلان لأول مرة.</p>
       <button class="btn btn-main" type="button" data-req="arar" data-pkg="الباقة الأساسية: 30,000 مشاهدة مستهدفة، 300 ريال، 5 أيام" aria-label="اطلب الخدمة الآن: الباقة الأساسية">اطلب الخدمة الآن</button>
     </article>
     <article class="pkg reveal">
-      <h3>الباقة المتوسطة</h3>
+      <div class="pkg-top"><h3>الباقة المتوسطة</h3><span class="pkg-badge"><span aria-hidden="true">🎁</span> هدية</span></div>
       <p class="pkg-price"><b>600</b> ريال</p>
       <p class="pkg-views"><b>60,000</b> مشاهدة إعلانية مستهدفة</p>
+      <p class="pkg-gift"><span aria-hidden="true">🎁</span> فيديو موشن جرافيك مجاناً</p>
       <ul><li>المدة: 5 أيام</li><li>المعدل المستهدف: 12,000 يومياً</li><li>الاستهداف: مدينة عرعر</li></ul>
       <p class="pkg-note">هدف ظهور أعلى خلال نفس المدة، تناسب عرضاً أو منتجاً جديداً.</p>
       <button class="btn btn-main" type="button" data-req="arar" data-pkg="الباقة المتوسطة: 60,000 مشاهدة مستهدفة، 600 ريال، 5 أيام" aria-label="اطلب الخدمة الآن: الباقة المتوسطة">اطلب الخدمة الآن</button>
     </article>
     <article class="pkg reveal">
-      <h3>الباقة الاحترافية</h3>
+      <div class="pkg-top"><h3>الباقة الاحترافية</h3><span class="pkg-badge"><span aria-hidden="true">🎁</span> هدية</span></div>
       <p class="pkg-price"><b>900</b> ريال</p>
       <p class="pkg-views"><b>90,000</b> مشاهدة إعلانية مستهدفة</p>
+      <p class="pkg-gift"><span aria-hidden="true">🎁</span> فيديو موشن جرافيك مجاناً</p>
       <ul><li>المدة: 5 أيام</li><li>المعدل المستهدف: 18,000 يومياً</li><li>الاستهداف: مدينة عرعر</li></ul>
       <p class="pkg-note">أعلى هدف ظهور بين الباقات، تناسب الافتتاحات والمواسم.</p>
       <button class="btn btn-main" type="button" data-req="arar" data-pkg="الباقة الاحترافية: 90,000 مشاهدة مستهدفة، 900 ريال، 5 أيام" aria-label="اطلب الخدمة الآن: الباقة الاحترافية">اطلب الخدمة الآن</button>
@@ -282,7 +312,7 @@
       </div>
       <div class="ar-box reveal">
         <h2>شروط الخدمة</h2>
-        <ul class="ar-list"><li>الخدمة مخصصة حالياً لمدينة عرعر.</li><li>مدة الترويج خمسة أيام.</li><li>المقصود بالمشاهدات هو مشاهدات الإعلان نفسه.</li><li>المشاهدات لا تعني ضمان متابعة الحساب.</li><li>لا يوجد ضمان لتحقيق مبيعات أو مشتريات.</li><li>نوضح لك طريقة قياس المشاهدات ومصدرها قبل بدء الحملة.</li><li>لا يبدأ الترويج إلا بعد مراجعة الإعلان واعتماده.</li></ul>
+        <ul class="ar-list"><li>الخدمة مخصصة حالياً لمدينة عرعر.</li><li>مدة الترويج خمسة أيام.</li><li>مع كل طلب باقة فيديو موشن جرافيك إعلاني واحد مجاناً.</li><li>المقصود بالمشاهدات هو مشاهدات الإعلان نفسه.</li><li>المشاهدات لا تعني ضمان متابعة الحساب.</li><li>لا يوجد ضمان لتحقيق مبيعات أو مشتريات.</li><li>نوضح لك طريقة قياس المشاهدات ومصدرها قبل بدء الحملة.</li><li>لا يبدأ الترويج إلا بعد مراجعة الإعلان واعتماده.</li></ul>
       </div>
     </div>
   </section>
@@ -294,7 +324,7 @@
         <h2>الأسئلة الشائعة</h2>
       </div>
       <div class="ar-faq">
-        <details><summary>هل عدد المشاهدات مضمون؟</summary><p>لا. الأعداد المذكورة أهداف مقترحة للحملة، وليست أرقاماً مضمونة. قبل البدء نوضح لك طريقة قياس المشاهدات ومصدرها.</p></details><details><summary>هل المشاهدات تعني زيادة متابعين أو مبيعات؟</summary><p>المقصود هو مشاهدات الإعلان نفسه. لا نضمن متابعة الحساب، ولا تحقيق مبيعات أو مشتريات.</p></details><details><summary>هل تستخدمون مشاهدات وهمية أو بوتات؟</summary><p>لا. لا نستخدم مشاهدات وهمية ولا بوتات.</p></details><details><summary>متى يبدأ الترويج؟</summary><p>بعد مراجعة إعلانك واعتماده، ثم يستمر 5 أيام.</p></details><details><summary>كيف أرسل صورة أو فيديو الإعلان؟</summary><p>عبّئ نموذج الطلب، ثم أرفق الملف داخل محادثة واتساب التي تُفتح لك. الملف لا يُرفع إلى الموقع.</p></details><details><summary>هل الخدمة متاحة خارج عرعر؟</summary><p>حالياً الخدمة مخصصة لمدينة عرعر فقط.</p></details><details><summary>ليس لدي إعلان جاهز، ماذا أفعل؟</summary><p>يمكنك طلب تصميم الإعلان كخدمة مستقلة من قسم الخدمات في الموقع، ثم طلب الترويج له.</p></details>
+        <details><summary>ما الهدية المجانية مع الباقة؟</summary><p>فيديو موشن جرافيك إعلاني واحد مع كل طلب باقة، وهو إعلان تجاري قصير مناسب للنشر في سناب شات. العرض يشمل الباقات الثلاث.</p></details><details><summary>ماذا أرسل لإعداد الفيديو المجاني؟</summary><p>شعار نشاطك وصوره والمعلومات التي تريد ظهورها. حددها في نموذج الطلب، ثم أرسل الملفات داخل محادثة واتساب.</p></details><details><summary>هل عدد المشاهدات مضمون؟</summary><p>لا. الأعداد المذكورة أهداف مقترحة للحملة، وليست أرقاماً مضمونة. قبل البدء نوضح لك طريقة قياس المشاهدات ومصدرها.</p></details><details><summary>هل المشاهدات تعني زيادة متابعين أو مبيعات؟</summary><p>المقصود هو مشاهدات الإعلان نفسه. لا نضمن متابعة الحساب، ولا تحقيق مبيعات أو مشتريات.</p></details><details><summary>هل تستخدمون مشاهدات وهمية أو بوتات؟</summary><p>لا. لا نستخدم مشاهدات وهمية ولا بوتات.</p></details><details><summary>متى يبدأ الترويج؟</summary><p>بعد مراجعة إعلانك واعتماده، ثم يستمر 5 أيام.</p></details><details><summary>كيف أرسل صورة أو فيديو الإعلان؟</summary><p>عبّئ نموذج الطلب، ثم أرفق الملف داخل محادثة واتساب التي تُفتح لك. الملف لا يُرفع إلى الموقع.</p></details><details><summary>هل الخدمة متاحة خارج عرعر؟</summary><p>حالياً الخدمة مخصصة لمدينة عرعر فقط.</p></details><details><summary>ليس لدي إعلان جاهز، ماذا أفعل؟</summary><p>مع كل باقة فيديو موشن جرافيك إعلاني مجاني. أرسل لنا شعارك وصورك ومعلومات نشاطك، ونعدّه لك.</p></details>
       </div>
     </div>
   </section>
@@ -368,8 +398,8 @@
   <div class="zoom-box" id="zoomBox"><img id="zoomImg" src="assets/img/snapchat-ads-arar.jpg" loading="lazy" width="941" height="1672" alt="صورة باقات الترويج عبر سناب شات في عرعر بالحجم الكامل"></div>
 </dialog>
 
-<script src="assets/js/config.js?v=cdbf1d4e"></script>
+<script src="assets/js/config.js?v=74b87029"></script>
 <script src="assets/js/icons.js?v=1ae97a1e"></script>
-<script src="assets/js/main.js?v=3f6cd6c7"></script>
+<script src="assets/js/main.js?v=17d22668"></script>
 </body>
 </html>

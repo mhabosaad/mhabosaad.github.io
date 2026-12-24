@@ -81,11 +81,29 @@
   /* ---------- باقات الترويج ---------- */
   const num = n => Number(n).toLocaleString("en-US");
   const pkgText = p => `${p.name}: ${num(p.views)} مشاهدة مستهدفة، ${num(p.price)} ريال، ${p.days} أيام`;
+  const offerOf = s => s.offer && s.offer.enabled ? s.offer : null;
+  const gift = '<span aria-hidden="true">🎁</span>';
+  if (!cfg.services.some(offerOf)) { fill("#offerPill", ""); fill("#offerBox", ""); }
+  cfg.services.filter(offerOf).forEach(s => {
+    const o = s.offer;
+    fill("#offerPill", `<a class="offer-pill" href="#packages">${gift} ${esc(o.short)} مع كل باقة</a>`);
+    fill("#offerBox", `
+    <div class="offer reveal">
+      <span class="offer-gift" aria-hidden="true">🎁</span>
+      <div class="offer-text">
+        <h3>${esc(o.title)}</h3>
+        <ul>${o.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${o.note ? `<p class="offer-note">${esc(o.note)}</p>` : ""}
+      </div>
+      <button class="btn offer-btn" type="button" data-req="${esc(s.id)}">اطلب واحصل على الهدية</button>
+    </div>`);
+  });
   cfg.services.filter(s => s.packages).forEach(s => fill("#pkgGrid", s.packages.map(p => `
     <article class="pkg reveal">
-      <h3>${esc(p.name)}</h3>
+      <div class="pkg-top"><h3>${esc(p.name)}</h3>${offerOf(s) ? `<span class="pkg-badge">${gift} ${esc(s.offer.badge)}</span>` : ""}</div>
       <p class="pkg-price"><b>${num(p.price)}</b> ريال</p>
       <p class="pkg-views"><b>${num(p.views)}</b> مشاهدة إعلانية مستهدفة</p>
+      ${offerOf(s) ? `<p class="pkg-gift">${gift} ${esc(s.offer.short)}</p>` : ""}
       <ul><li>المدة: ${p.days} أيام</li><li>المعدل المستهدف: ${num(p.views / p.days)} يومياً</li><li>الاستهداف: مدينة عرعر</li></ul>
       <p class="pkg-note">${esc(p.note)}</p>
       <button class="btn btn-main" type="button" data-req="${esc(s.id)}" data-pkg="${esc(pkgText(p))}" aria-label="اطلب الخدمة الآن: ${esc(p.name)}">اطلب الخدمة الآن</button>
@@ -119,6 +137,16 @@
         <input type="file" id="${s.id}-file" accept="image/*,video/*${s.filePreview ? "" : ",.pdf,.zip"}">
         <p class="hint">لا يُرفع الملف إلى الموقع؛ سنذكّرك بإرفاقه داخل محادثة واتساب بعد فتحها.</p>${s.filePreview ? `<div class="f-prev" id="${s.id}-prev" hidden></div>` : ""}</div>
       ${s.packages ? field(s.id, { id: "pkg", label: "الباقة المطلوبة", type: "select", required: true, options: s.packages.map(pkgText) }) : ""}
+      ${offerOf(s) ? `<div class="gift-box">
+        <p class="gift-h">${gift} هديتك: ${esc(s.offer.short)}</p>
+        <p class="gift-p">${esc(s.offer.formText)}</p>
+        <div class="f"><label for="${s.id}-logo">شعار النشاط <span class="opt">(اختياري)</span></label>
+          <input type="file" id="${s.id}-logo" accept="image/*,.pdf"><div class="f-prev" id="${s.id}-logo-prev" hidden></div></div>
+        <div class="f"><label for="${s.id}-photos">صور النشاط أو المنتجات <span class="opt">(اختياري، يمكنك اختيار أكثر من صورة)</span></label>
+          <input type="file" id="${s.id}-photos" accept="image/*" multiple><div class="f-prev" id="${s.id}-photos-prev" hidden></div></div>
+        ${field(s.id, { id: "giftInfo", label: "معلومات تريد ظهورها في الفيديو", type: "textarea", placeholder: "مثال: اسم النشاط، العرض أو السعر، الموقع، رقم التواصل" })}
+        <p class="hint">ترسل الشعار والصور بنفسك داخل محادثة واتساب بعد فتحها، وسنذكّرك بأسمائها.</p>
+      </div>` : ""}
       ${s.terms ? `<div class="f"><label class="check"><input type="checkbox" id="${s.id}-terms" required><span>${esc(s.terms.label)}</span></label><p class="err"></p><a class="terms-link" href="${esc(s.terms.link)}" target="_blank" rel="noopener">اقرأ الشروط</a></div>` : ""}
       <button class="btn btn-main" type="submit">${icon("whatsapp")} تجهيز الطلب وإرساله عبر واتساب</button>
       <p class="hint" style="text-align:center;margin:0">لا نطلب أي كلمات مرور أو بيانات دخول.</p>
@@ -182,15 +210,26 @@
     s.fields.forEach(f => { const v = val(f.id); if (v) lines.push(`• ${f.label}: ${v}`); });
     if (val("desc")) lines.push(`• ${s.descLabel || "وصف الطلب"}: ${val("desc")}`);
     if (s.packages) lines.push(`• الباقة المطلوبة: ${val("pkg")}`);
+    if (offerOf(s)) {
+      lines.push(`• الهدية: فيديو موشن جرافيك إعلاني واحد مجاناً`);
+      if (val("giftInfo")) lines.push(`• معلومات الفيديو: ${val("giftInfo")}`);
+    }
     if (s.terms) lines.push(`• شروط الخدمة: موافق عليها`);
     const file = $(`#${s.id}-file`, form).files[0];
     if (file) lines.push(`• مرفق: سأرسل الملف (${file.name}) في هذه المحادثة`);
+    // ملفات فيديو الهدية (الشعار والصور)
+    const picked = id => [...($(`#${s.id}-${id}`, form)?.files || [])].map(x => x.name);
+    const logo = picked("logo"), photos = picked("photos");
+    if (logo.length) lines.push(`• شعار النشاط: سأرسله في هذه المحادثة (${logo[0]})`);
+    if (photos.length) lines.push(`• صور النشاط: سأرسلها في هذه المحادثة (العدد ${photos.length}: ${photos.join("، ")})`);
+    const names = [...(file ? [file.name] : []), ...logo, ...photos];
     lastMsg = lines.join("\n");
 
     $("#waSend").href = waLink(lastMsg);
     const note = $("#fileNote");
-    note.hidden = !file;
-    if (file) note.textContent = `بعد فتح واتساب، أرفق الملف «${file.name}» داخل المحادثة.`;
+    note.hidden = !names.length;
+    if (names.length > 1) note.textContent = `بعد فتح واتساب، أرفق هذه الملفات داخل المحادثة: ${names.map(x => `«${x}»`).join("، ")}`;
+    else if (names.length) note.textContent = `بعد فتح واتساب، أرفق الملف «${names[0]}» داخل المحادثة.`;
     $("#doneSeal").innerHTML = icon("whatsapp");
     form.classList.remove("on");
     done.classList.add("on");
@@ -198,25 +237,36 @@
   }));
   $$(".req input,.req select,.req textarea").forEach(el => el.addEventListener("input", () => el.closest(".f")?.classList.remove("bad")));
 
-  // معاينة الصورة أو الفيديو على جهاز العميل فقط (لا يُرفع شيء إلى الموقع)
-  cfg.services.filter(s => s.filePreview).forEach(s => {
-    const inp = $(`#${s.id}-file`), box = $(`#${s.id}-prev`);
-    let url = "";
-    const clear = () => { if (url) URL.revokeObjectURL(url); url = ""; box.replaceChildren(); box.hidden = true; };
+  // معاينة الملفات على جهاز العميل فقط (لا يُرفع شيء إلى الموقع)
+  const preview = (form, inp, box, kinds, wrongMsg) => {
+    if (!inp || !box) return;
+    let urls = [];
+    const clear = () => { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; box.replaceChildren(); box.hidden = true; };
+    const kindOf = f => f.type.startsWith("image/") ? "img" : f.type.startsWith("video/") ? "video" : f.type === "application/pdf" ? "pdf" : "";
     inp.addEventListener("change", () => {
       clear();
-      const file = inp.files[0]; if (!file) return;
-      const kind = file.type.startsWith("image/") ? "img" : file.type.startsWith("video/") ? "video" : "";
+      const files = [...inp.files]; if (!files.length) return;
       const cap = document.createElement("p");
-      if (!kind) { inp.value = ""; cap.textContent = "اختر صورة أو فيديو فقط."; box.append(cap); box.hidden = false; return; }
-      url = URL.createObjectURL(file);
-      const el = document.createElement(kind);
-      if (kind === "video") { el.controls = true; el.playsInline = true; el.muted = true; } else el.alt = "معاينة ملف الإعلان";
-      el.src = url;
-      cap.textContent = `${file.name} (${(file.size / 1048576).toFixed(1)} MB)`;
-      box.append(el, cap); box.hidden = false;
+      if (files.some(f => !kinds.includes(kindOf(f)))) { inp.value = ""; cap.textContent = wrongMsg; box.append(cap); box.hidden = false; return; }
+      box.classList.toggle("many", files.length > 1);
+      files.forEach(f => {
+        const kind = kindOf(f); if (kind === "pdf") return;
+        const el = document.createElement(kind), url = URL.createObjectURL(f);
+        urls.push(url);
+        if (kind === "video") { el.controls = true; el.playsInline = true; el.muted = true; } else el.alt = `معاينة ${f.name}`;
+        el.src = url; box.append(el);
+      });
+      const mb = (files.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(1);
+      cap.textContent = files.length > 1 ? `${files.length} صور (${mb} MB)` : `${files[0].name} (${mb} MB)`;
+      box.append(cap); box.hidden = false;
     });
-    $(`#form-${s.id}`).addEventListener("reset", clear);
+    form.addEventListener("reset", clear);
+  };
+  cfg.services.filter(s => s.filePreview).forEach(s => {
+    const f = $(`#form-${s.id}`), go = (id, box, kinds, msg) => preview(f, $(`#${s.id}-${id}`), $(`#${s.id}-${box}`), kinds, msg);
+    go("file", "prev", ["img", "video"], "اختر صورة أو فيديو فقط.");
+    go("logo", "logo-prev", ["img", "pdf"], "اختر صورة أو ملف PDF فقط.");
+    go("photos", "photos-prev", ["img"], "اختر صوراً فقط.");
   });
 
   $("#editReq").addEventListener("click", () => { done.classList.remove("on"); $(`#form-${current.id}`).classList.add("on"); });
