@@ -7,6 +7,11 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 
+  /* ---------- الروابط القديمة لأقسام انتقلت من الرئيسية إلى صفحاتها ---------- */
+  const moved = { "#arar": "snapchat-ads-arar.html", "#packages": "snapchat-ads-arar.html#packages", "#reviews": "reviews.html" };
+  const goMoved = () => { if ($(".hero") && moved[location.hash]) location.replace(moved[location.hash]); };
+  goMoved(); addEventListener("hashchange", goMoved);
+
   /* ---------- بيانات التواصل (مصدر واحد) ---------- */
   const digits = C.phone.replace(/\D/g, "");
   const waLink = text => `https://wa.me/${digits}${text ? "?text=" + encodeURIComponent(text) : ""}`;
@@ -21,31 +26,40 @@
   const extAttr = c => c.ext ? ' target="_blank" rel="noopener"' : "";
   const chip = c => `<a class="chip" data-k="${c.k}" href="${esc(c.href)}"${extAttr(c)} aria-label="${esc(c.name)}">${icon(c.k)}</a>`;
   const fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
-  const sub = c => `<small${c.ltr ? ' class="ltr"' : ""}>${esc(c.sub)}</small>`;
 
   // العلامة
   $$("[data-brand]").forEach(el => el.textContent = B[el.dataset.brand]);
   if (B.logo) ["logoMark", "logoMark2"].forEach(id => $("#" + id).innerHTML = `<img src="${esc(B.logo)}" alt="شعار ${esc(B.name)}">`);
 
   // الأماكن التي تستخدم بيانات التواصل
-  fill("#heroSocial", channels.map(chip).join(""));
   fill("#footSocial", channels.map(chip).join(""));
-  if ($("#phoneText")) $("#phoneText").textContent = C.phoneDisplay;
   fill("#mainBtns",
     `<a class="btn btn-call" href="tel:${esc(C.phone)}">${icon("phone")} اتصال مباشر</a>` +
     `<a class="btn btn-wa" href="${esc(waLink(C.whatsappGreeting))}" target="_blank" rel="noopener">${icon("whatsapp")} راسلني واتساب</a>`);
-  fill("#channels", channels.map(c =>
-    `<a class="channel" href="${esc(c.href)}"${extAttr(c)}><span class="chip">${icon(c.k)}</span><span><b>${esc(c.name)}</b>${sub(c)}</span><span class="arrow" aria-hidden="true">←</span></a>`).join(""));
-  fill("#footContact", channels.map(c => `<li><a href="${esc(c.href)}"${extAttr(c)}>${esc(c.name)}</a></li>`).join(""));
+  // الرئيسية: واتساب زر أساسي، وبقية الوسائل أيقونات متساوية
+  fill("#waBtn", `<a class="btn btn-wa" href="${esc(waLink(C.whatsappGreeting))}" target="_blank" rel="noopener">${icon("whatsapp")} راسلني على واتساب</a>`);
+  fill("#channels", channels.filter(c => c.k !== "whatsapp").map(c =>
+    `<a class="channel" href="${esc(c.href)}"${extAttr(c)}><span class="chip">${icon(c.k)}</span>${esc(c.name)}</a>`).join(""));
   fill("#fabMenu", channels.map(c => `<a href="${esc(c.href)}"${extAttr(c)}><span class="chip" data-k="${c.k}">${icon(c.k)}</span>${esc(c.name)}</a>`).join(""));
 
   /* ---------- القائمة وزر الجوال ---------- */
   const menuBtn = $("#menuBtn"), nav = $("#nav");
-  menuBtn.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-  });
-  $$("#nav a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); }));
+  const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); menuBtn.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة"); };
+  menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  $$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("click", e => { if (!e.target.closest(".top")) setMenu(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+  // الرئيسية: تمييز القسم الحالي في القائمة
+  if ($(".hero")) {
+    const spots = $$("#nav a").map(a => ({ a, el: $(a.getAttribute("href")) })).filter(x => x.el);
+    const mark = () => {
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const now = end ? spots[spots.length - 1] : spots.filter(x => x.el.getBoundingClientRect().top <= innerHeight * .35).pop() || spots[0];
+      spots.forEach(x => x === now ? x.a.setAttribute("aria-current", "true") : x.a.removeAttribute("aria-current"));
+    };
+    addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
+  }
 
   const fab = $("#fab"), fabBtn = $("#fabBtn");
   fabBtn.addEventListener("click", e => {
@@ -53,6 +67,12 @@
     fabBtn.setAttribute("aria-expanded", fab.classList.toggle("open"));
   });
   document.addEventListener("click", e => { if (!fab.contains(e.target)) { fab.classList.remove("open"); fabBtn.setAttribute("aria-expanded", false); } });
+  // الزر العائم يختفي حين تكون الأزرار نفسها ظاهرة (الواجهة، قسم التواصل، التذييل)
+  if ("IntersectionObserver" in window) {
+    const seen = new Set();
+    const fo = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)); fab.classList.toggle("off", seen.size > 0); });
+    [".hero", "#contact", ".foot"].forEach(q => { const el = $(q); if (el) fo.observe(el); });
+  }
 
   /* ---------- الخدمات ---------- */
   const svcIcons = {
@@ -64,20 +84,14 @@
     voice: '<svg viewBox="0 0 32 32"><path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M28 13v6"/></svg>',
     promo: '<svg viewBox="0 0 32 32"><path d="M5 13v6h4l11 6V7L9 13z"/><path d="M10 19l2 7h3l-1.6-5.2"/><path d="M24 12.5a5 5 0 0 1 0 7M27 9.5a9.4 9.4 0 0 1 0 13"/></svg>'
   };
-  // خدمة بزر رابط (مثل المحتوى التعليمي) أو بنموذج طلب
-  const svcBtn = s => s.link || s.page
-    ? `<a class="btn btn-main" href="${esc(s.link || s.page)}">${esc(s.cta)}</a>`
-    : `<button class="btn btn-main" type="button" data-req="${esc(s.id)}">${esc(s.cta)}</button>`;
-  fill("#svcGrid", cfg.services.map(s => `
-    <article class="svc reveal">
-      <span class="svc-ico">${svcIcons[s.icon] || ""}</span>
-      <h3>${esc(s.title)}</h3>
-      <p>${esc(s.desc)}</p>
-      ${svcBtn(s)}
-    </article>`).join(""));
-  fill("#footServices", cfg.services.map(s => s.link || s.page
-    ? `<li><a href="${esc(s.link || s.page)}">${esc(s.title)}</a></li>`
-    : `<li><button type="button" data-req="${esc(s.id)}">${esc(s.title)}</button></li>`).join(""));
+  // كل خدمة صف واحد قابل للضغط: يفتح صفحتها إن وُجدت، أو نموذج الطلب
+  const goIco = '<span class="svc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>';
+  fill("#svcGrid", cfg.services.map(s => {
+    const body = `<span class="svc-ico" aria-hidden="true">${svcIcons[s.icon] || ""}</span><span class="svc-t">${esc(s.title)}</span><span class="svc-d">${esc(s.desc)}</span>${goIco}`;
+    return s.link || s.page
+      ? `<a class="svc" href="${esc(s.link || s.page)}">${body}</a>`
+      : `<button class="svc" type="button" aria-haspopup="dialog" data-req="${esc(s.id)}">${body}</button>`;
+  }).join(""));
 
   /* ---------- باقات الترويج ---------- */
   const num = n => Number(n).toLocaleString("en-US");
@@ -285,34 +299,50 @@
   /* ---------- معرض الأعمال ---------- */
   const cats = { all: "الكل", motion: "موشن جرافيك", explainer: "فيديوهات تعريفية", design: "تصاميم إعلانية", lens: "عدسات سناب", tech: "مشاريع تقنية" };
   const art = {
-    motion: '<rect x="70" y="120" width="160" height="110" rx="22" fill="none" stroke="#D4B278" stroke-width="3"/><path d="M135 152v46l40-23z" fill="#D4B278"/>',
-    design: '<rect x="80" y="90" width="140" height="180" rx="16" fill="#F7F2E8" opacity=".95"/><rect x="100" y="112" width="100" height="70" rx="10" fill="#D4B278"/><rect x="100" y="198" width="80" height="10" rx="5" fill="#0E3B43"/><rect x="100" y="218" width="56" height="10" rx="5" fill="#0E3B43" opacity=".5"/>',
-    lens: '<circle cx="150" cy="180" r="56" fill="none" stroke="#D4B278" stroke-width="3"/><circle cx="150" cy="180" r="14" fill="#D4B278"/><path d="M96 116h-16v16M204 116h16v16M96 244h-16v-16M204 244h16v-16" fill="none" stroke="#F7F2E8" stroke-width="4" stroke-linecap="round"/>',
-    explainer: '<rect x="70" y="120" width="160" height="110" rx="22" fill="none" stroke="#D4B278" stroke-width="3"/><path d="M135 152v46l40-23z" fill="#D4B278"/>',
-    tech: '<rect x="110" y="96" width="80" height="168" rx="18" fill="none" stroke="#D4B278" stroke-width="3"/><rect x="138" y="108" width="24" height="6" rx="3" fill="#D4B278"/><path d="M134 176l-14 12 14 12M166 176l14 12-14 12" fill="none" stroke="#F7F2E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    motion: '<rect x="70" y="120" width="160" height="110" rx="22" fill="none" stroke="#E8B850" stroke-width="3"/><path d="M135 152v46l40-23z" fill="#E8B850"/>',
+    design: '<rect x="80" y="90" width="140" height="180" rx="16" fill="#FBF8F2" opacity=".95"/><rect x="100" y="112" width="100" height="70" rx="10" fill="#E8B850"/><rect x="100" y="198" width="80" height="10" rx="5" fill="#1F1B16"/><rect x="100" y="218" width="56" height="10" rx="5" fill="#1F1B16" opacity=".5"/>',
+    lens: '<circle cx="150" cy="180" r="56" fill="none" stroke="#E8B850" stroke-width="3"/><circle cx="150" cy="180" r="14" fill="#E8B850"/><path d="M96 116h-16v16M204 116h16v16M96 244h-16v-16M204 244h16v-16" fill="none" stroke="#FBF8F2" stroke-width="4" stroke-linecap="round"/>',
+    explainer: '<rect x="70" y="120" width="160" height="110" rx="22" fill="none" stroke="#E8B850" stroke-width="3"/><path d="M135 152v46l40-23z" fill="#E8B850"/>',
+    tech: '<rect x="110" y="96" width="80" height="168" rx="18" fill="none" stroke="#E8B850" stroke-width="3"/><rect x="138" y="108" width="24" height="6" rx="3" fill="#E8B850"/><path d="M134 176l-14 12 14 12M166 176l14 12-14 12" fill="none" stroke="#FBF8F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
   };
-  const placeholder = cat => `<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="375" fill="#0E3B43"/><circle cx="260" cy="40" r="120" fill="#145560"/><circle cx="20" cy="360" r="90" fill="none" stroke="#D4B278" stroke-opacity=".35"/>${art[cat] || art.design}</svg>`;
+  const placeholder = cat => `<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="375" fill="#1F1B16"/><circle cx="260" cy="40" r="120" fill="#2A251D"/><circle cx="20" cy="360" r="90" fill="none" stroke="#E8B850" stroke-opacity=".35"/>${art[cat] || art.design}</svg>`;
   const works = cfg.portfolio;
   const used = ["all", ...Object.keys(cats).filter(k => works.some(w => w.category === k))];
   let filter = "all";
+  // العرض المختصر: 8 أعمال على الكمبيوتر و6 على الجوال (نفس الأرقام في style.css)
+  const wide = matchMedia("(min-width:900px)"), more = $("#workMore");
+  let all = false;
+  const syncMore = () => {
+    const n = $$("#workGrid .work").length;
+    $("#workGrid").classList.toggle("short", !all);
+    more.hidden = all || n <= (wide.matches ? 8 : 6);
+    more.textContent = `عرض كل الأعمال (${n})`;
+  };
+  more.addEventListener("click", () => {
+    const first = $$("#workGrid .work").find(x => !x.offsetParent);
+    all = true; syncMore(); first?.focus({ preventScroll: true });
+  });
+  wide.addEventListener("change", syncMore);
   const renderWorks = () => {
     $("#filters").innerHTML = used.map(k => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${cats[k]}</button>`).join("");
     $("#workGrid").innerHTML = works.filter(w => filter === "all" || w.category === filter).map(w => {
       const tag = w.video ? "button" : w.link ? "a" : "div";
-      const attr = w.video ? ` type="button" data-video="${esc(w.video)}" data-poster="${esc(w.image || "")}" data-title="${esc(w.title)}" data-link="${esc(w.link || "")}" data-link-label="${esc(w.linkLabel || "فتح العمل")}" data-loop="${w.loop ? 1 : ""}" aria-label="تشغيل: ${esc(w.title)}"`
+      const attr = w.video ? ` type="button" data-video="${esc(w.video)}" data-poster="${esc(w.image || "")}" data-title="${esc(w.title)}" data-type="${esc(cats[w.category] || "")}" data-link="${esc(w.link || "")}" data-link-label="${esc(w.linkLabel || "فتح العمل")}" data-loop="${w.loop ? 1 : ""}" aria-label="تشغيل: ${esc(w.title)}"`
         : w.link ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
       const play = w.video ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : "";
       return `<${tag} class="work"${attr}>
         <div class="work-media">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)} — من أعمال محمد المطرفي (MHABOSAAD)" loading="lazy">` : placeholder(w.category)}${play}${w.demo ? '<span class="badge">نموذج تجريبي</span>' : ""}</div>
-        <div class="work-body"><span>${esc(cats[w.category] || "")}</span><h3>${esc(w.title)}</h3></div>
+        <div class="work-body"><h3>${esc(w.name || w.title)}</h3><span>${esc(cats[w.category] || "")}</span></div>
       </${tag}>`;
     }).join("");
+    syncMore();
   };
   // مشغّل الفيديو داخل الموقع
   const vdlg = $("#vdlg"), vid = $("#vid");
   $("#workGrid").addEventListener("click", e => {
     const b = e.target.closest("[data-video]"); if (!b) return;
     $("#vTitle").textContent = b.dataset.title;
+    const type = document.createElement("small"); type.textContent = b.dataset.type; $("#vTitle").append(type);
     vid.poster = b.dataset.poster; vid.src = b.dataset.video; vid.loop = !!b.dataset.loop;
     const vl = $("#vLink"); vl.hidden = !b.dataset.link;
     if (b.dataset.link) { vl.href = b.dataset.link; vl.lastChild.textContent = " " + b.dataset.linkLabel; }

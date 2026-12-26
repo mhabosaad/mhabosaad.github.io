@@ -11,7 +11,7 @@ import asyncio, functools, hashlib, http.server, os, re, sys, threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTAINERS = ["heroSocial", "svcGrid", "filters", "workGrid", "mainBtns", "channels",
+CONTAINERS = ["heroSocial", "svcGrid", "filters", "workGrid", "mainBtns", "waBtn", "channels",
               "footSocial", "footServices", "footContact", "fabMenu",
               "csBar", "epGrid", "appsGrid", "csCover", "revGrid", "pkgGrid", "offerBox", "offerPill"]
 MARK = re.compile(r'(\bid="(%s)"[^>]*>)<!--pr-->.*?<!--/pr-->' % "|".join(CONTAINERS), re.S)

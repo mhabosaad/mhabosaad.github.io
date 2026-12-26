@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
 
   // رسالة الترحيب التي تظهر للزائر عند دخول الموقع
   welcome: {
-    enabled: true,            // اجعلها false لإيقاف الرسالة
+    enabled: false,           // متوقفة لإبقاء الرئيسية هادئة. اجعلها true لتشغيلها
     text: "تشرفني إضافتك لحسابي في السناب شات",
     button: "تابع",
     delaySeconds: 1.5,        // بعد كم ثانية تظهر
@@ -48,7 +48,7 @@ window.SITE_CONFIG = {
       id: "lens",
       icon: "lens",
       title: "تصميم عدسات سناب شات والواقع المعزز",
-      desc: "عدسات تفاعلية لمناسبتك أو علامتك التجارية، من الفكرة والتصميم حتى نشرها على سناب شات، لتصل لجمهورك بطريقة يتفاعل معها ويشاركها.",
+      desc: "عدسات تفاعلية وإبداعية للأفراد والعلامات التجارية والمناسبات.",
       cta: "اطلب عدسة سناب شات",
       fields: [
         { id: "lensType", label: "نوع العدسة", type: "select", required: true,
@@ -60,8 +60,8 @@ window.SITE_CONFIG = {
     {
       id: "motion",
       icon: "motion",
-      title: "تصميم إعلانات الموشن جرافيك",
-      desc: "فيديوهات إعلانية متحركة لمتجرك أو منتجك أو خدمتك، بفكرة واضحة وحركة احترافية تناسب منصات التواصل وتجذب الانتباه من الثواني الأولى.",
+      title: "موشن جرافيك وإعلانات",
+      desc: "فيديوهات إعلانية متحركة تقدم مشروعك بأسلوب جذاب واحترافي.",
       cta: "اطلب موشن جرافيك",
       fields: [
         { id: "idea", label: "فكرة الإعلان", type: "textarea", required: true },
@@ -75,7 +75,7 @@ window.SITE_CONFIG = {
       id: "design",
       icon: "design",
       title: "التصميم والخدمات الإبداعية",
-      desc: "تصاميم إعلانية وهويات بصرية ومحتوى إطلاق المنتجات، بأسلوب نظيف ومتناسق يقدّم مشروعك بصورة احترافية.",
+      desc: "تصاميم إعلانية وهويات بصرية ومحتوى بصري للمشاريع.",
       cta: "اطلب تصميماً",
       fields: [
         { id: "designType", label: "نوع التصميم", type: "select", required: true,
@@ -88,7 +88,7 @@ window.SITE_CONFIG = {
       id: "learn",
       icon: "learn",
       title: "المحتوى التعليمي التقني والذكاء الاصطناعي",
-      desc: "شروحات عملية بالعربي للذكاء الاصطناعي والتقنية، منها سلسلة تعليم Claude من 12 حلقة، وبرومبتات جاهزة تستخدمها مباشرة.",
+      desc: "شروحات تقنية وأدوات وبرومبتات تساعدك على الاستفادة من التقنيات الحديثة.",
       cta: "شاهد سلسلة تعليم Claude",
       link: "claude.html"   // خدمة تعليمية: الزر ينقل لصفحة السلسلة، بدون نموذج طلب
     },
@@ -96,7 +96,7 @@ window.SITE_CONFIG = {
       id: "support",
       icon: "support",
       title: "الدعم التقني",
-      desc: "مساعدتك في حل المشكلات التقنية وتقديم خدمات الدعم الفني للتطبيقات والمواقع والأنظمة.",
+      desc: "حلول تقنية ومساعدة في المشكلات المتعلقة بالتطبيقات والمواقع والأنظمة.",
       cta: "اطلب الدعم التقني",
       descRequired: false, // «شرح المشكلة» يكفي هنا، فوصف الطلب اختياري
       fields: [
@@ -108,20 +108,12 @@ window.SITE_CONFIG = {
       ]
     },
     {
-      id: "voice",
-      icon: "voice",
-      title: "توليد الأصوات AI",
-      desc: "استوديو مجاني يحوّل نصوصك العربية والإنجليزية إلى صوت بشري بالذكاء الاصطناعي، بعشرة أصوات رجالية ونسائية وتحميل WAV وMP3، والمعالجة تتم على جهازك.",
-      cta: "افتح استوديو الأصوات",
-      link: "voice.html"   // أداة مجانية: الزر ينقل لصفحة الاستوديو، بدون نموذج طلب
-    },
-    {
       id: "arar",
       icon: "promo",
       title: "الترويج الإعلاني عبر سناب شات",
-      desc: "نوصل إعلان مطعمك أو متجرك أو حسابك أو موقعك إلى جمهور مدينة عرعر، بثلاث باقات مدة كل منها 5 أيام تبدأ من 300 ريال.",
+      desc: "حملات إعلانية للوصول إلى الجمهور المستهدف في مدينة عرعر.",
       cta: "شاهد الباقات والأسعار",
-      page: "snapchat-ads-arar.html", // زر البطاقة ينقل لصفحة الخدمة، والنموذج يُفتح من أزرار الباقات
+      page: "snapchat-ads-arar.html", // الضغط على الخدمة ينقل لصفحة الخدمة، والنموذج يُفتح من أزرار الباقات
       nameLabel: "الاسم الكامل",
       noEmail: true,
       descLabel: "وصف مختصر للإعلان",
@@ -158,6 +150,14 @@ window.SITE_CONFIG = {
         note: ""
       },
       terms: { label: "قرأت شروط الخدمة وأوافق عليها", link: "snapchat-ads-arar.html#terms" }
+    },
+    {
+      id: "voice",
+      icon: "voice",
+      title: "استوديو توليد الأصوات بالذكاء الاصطناعي",
+      desc: "تحويل النصوص إلى أصوات باستخدام تقنيات الذكاء الاصطناعي.",
+      cta: "افتح استوديو الأصوات",
+      link: "voice.html"   // أداة مجانية: الزر ينقل لصفحة الاستوديو، بدون نموذج طلب
     }
   ],
 
@@ -174,32 +174,33 @@ window.SITE_CONFIG = {
 
   /* معرض الأعمال
      لإضافة عمل حقيقي: انسخ عنصراً، غيّر البيانات، واجعل demo: false.
+     name: اسم المشروع المختصر الظاهر تحت الصورة (اختياري، وبدونه يظهر title)
      image: مسار صورة داخل assets/img (مثال "assets/img/work-1.jpg")
      video: مسار فيديو داخل assets/works يُشغَّل داخل الموقع (اختياري)
      link: رابط الفيديو أو العمل (اختياري) — مع الفيديو يظهر كزر تحته باسم linkLabel
      category: motion | explainer | design | lens | tech */
   portfolio: [
-    { title: "موشن جرافيك إعلاني لكوفي VERSITO", category: "motion",
+    { name: "كوفي VERSITO", title: "موشن جرافيك إعلاني لكوفي VERSITO", category: "motion",
       image: "assets/works/versito-poster.jpg", video: "assets/works/versito-motion.mp4", link: "", demo: false },
-    { title: "موشن جرافيك إعلاني لـ قيلة يوم", category: "motion",
+    { name: "قيلة يوم", title: "موشن جرافيك إعلاني لـ قيلة يوم", category: "motion",
       image: "assets/works/qilat-yom-poster.jpg", video: "assets/works/qilat-yom-motion.mp4", link: "", demo: false },
-    { title: "موشن جرافيك إعلاني لـ Friends Donuts", category: "motion",
+    { name: "Friends Donuts", title: "موشن جرافيك إعلاني لـ Friends Donuts", category: "motion",
       image: "assets/works/friends-donuts-poster.jpg", video: "assets/works/friends-donuts-motion.mp4", link: "", demo: false },
-    { title: "موشن جرافيك إعلاني لكوفي عتيق", category: "motion",
+    { name: "كوفي عتيق", title: "موشن جرافيك إعلاني لكوفي عتيق", category: "motion",
       image: "assets/works/ateeg-poster.jpg", video: "assets/works/ateeg-motion.mp4", link: "", demo: false },
-    { title: "فيديو تعريفي: الإبلاغ عن المشاهدات الجوية المشبوهة", category: "explainer",
+    { name: "الإبلاغ عن المشاهدات الجوية", title: "فيديو تعريفي: الإبلاغ عن المشاهدات الجوية المشبوهة", category: "explainer",
       image: "assets/works/aerial-report-poster.jpg", video: "assets/works/aerial-report-explainer.mp4", link: "", demo: false },
-    { title: "إعلان متحرك لمتجر نقوة الزيت الإلكتروني", category: "motion",
+    { name: "متجر نقوة الزيت", title: "إعلان متحرك لمتجر نقوة الزيت الإلكتروني", category: "motion",
       image: "assets/works/naqwat-alzayt-poster.jpg", video: "assets/works/naqwat-alzayt-motion.mp4", link: "", demo: false },
-    { title: "فيديو إعلاني لمطعم سيلين", category: "motion",
+    { name: "مطعم سيلين", title: "فيديو إعلاني لمطعم سيلين", category: "motion",
       image: "assets/works/celine-restaurant-poster.jpg", video: "assets/works/celine-restaurant-ad.mp4", link: "", demo: false },
-    { title: "فيديو إعلاني لمؤسسة ركن يزن لحرث الأراضي البعلية", category: "motion",
+    { name: "مؤسسة ركن يزن", title: "فيديو إعلاني لمؤسسة ركن يزن لحرث الأراضي البعلية", category: "motion",
       image: "assets/works/rukn-yazan-poster.jpg", video: "assets/works/rukn-yazan-ad.mp4", link: "", demo: false },
-    { title: "فيديو تشويقي للمدرسة الثانوية الرابعة عشرة للبنات بعرعر", category: "motion",
+    { name: "الثانوية الرابعة عشرة للبنات بعرعر", title: "فيديو تشويقي للمدرسة الثانوية الرابعة عشرة للبنات بعرعر", category: "motion",
       image: "assets/works/school14-poster.jpg", video: "assets/works/school14-teaser.mp4", link: "", demo: false },
-    { title: "تصميم إعلاني لإطلاق تطبيق تاسكر", category: "design",
+    { name: "تطبيق تاسكر", title: "تصميم إعلاني لإطلاق تطبيق تاسكر", category: "design",
       image: "assets/works/tasker-poster.jpg", video: "assets/works/tasker-launch.mp4", link: "", demo: false },
-    { title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
+    { name: "لعبة المتاهة التفاعلية", title: "عدسة سناب شات: لعبة متاهة تفاعلية", category: "lens",
       image: "assets/works/maze-lens-poster.jpg", video: "assets/works/maze-lens.mp4", loop: true,
       link: "https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=78515e8d98e644d5bfa853fe078cbb2a&metadata=01",
       linkLabel: "جرّب العدسة في سناب شات", demo: false }

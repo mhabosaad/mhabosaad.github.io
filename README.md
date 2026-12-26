@@ -4,7 +4,13 @@
 
 ## هيكل الملفات
 ```
-index.html              الصفحة الرئيسية
+index.html              الصفحة الرئيسية (أربعة أقسام فقط: الواجهة، خدماتي، أعمالي، تواصل معي)
+snapchat-ads-arar.html  الترويج الإعلاني: الباقات والأسعار والشروط
+voice.html              استوديو توليد الأصوات
+claude.html             سلسلة تعليم Claude
+network.html            فحص الشبكة
+reviews.html            آراء العملاء ونموذج كتابة الرأي
+about.html              من نحن
 assets/css/style.css    التصميم والهوية البصرية
 assets/js/config.js     ← ملف الإعدادات المركزي (التواصل، الخدمات، الأعمال)
 assets/js/icons.js      أيقونات المنصات الرسمية (Simple Icons — مجانية)
@@ -27,7 +33,7 @@ assets/img/             ضع هنا الشعار وصور الأعمال
 ## إضافة عمل حقيقي للمعرض
 في `config.js` داخل `portfolio` انسخ عنصراً وغيّره:
 ```js
-{ title: "اسم العمل", category: "motion", image: "assets/img/work-1.jpg", link: "رابط الفيديو", demo: false }
+{ name: "الاسم المختصر", title: "اسم العمل", category: "motion", image: "assets/img/work-1.jpg", link: "رابط الفيديو", demo: false }
 ```
 الأقسام: `motion` موشن، `design` تصاميم، `lens` عدسات، `tech` تقني. احذف العناصر التجريبية (`demo: true`) عند إضافة أعمالك.
 

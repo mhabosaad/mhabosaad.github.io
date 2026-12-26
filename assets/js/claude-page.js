@@ -36,9 +36,9 @@
 
   /* ---------- الصور المصغرة (مع بديل مصمم عند عدم توفرها) ---------- */
   const art = (txt, light) => `<svg class="ph" viewBox="0 0 180 320" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <rect width="180" height="320" fill="${light ? "#EFE6D4" : "#0E3B43"}"/><circle cx="170" cy="10" r="110" fill="${light ? "#E4D9C3" : "#145560"}"/>
-      <circle cx="10" cy="320" r="80" fill="none" stroke="#D4B278" stroke-opacity=".45"/>
-      <text x="90" y="180" fill="${light ? "#A9843E" : "#D4B278"}" font-family="Alexandria, sans-serif" font-weight="700" font-size="64" text-anchor="middle">${txt}</text>
+      <rect width="180" height="320" fill="${light ? "#F5F0E6" : "#1F1B16"}"/><circle cx="170" cy="10" r="110" fill="${light ? "#E9E2D5" : "#2A251D"}"/>
+      <circle cx="10" cy="320" r="80" fill="none" stroke="#E8B850" stroke-opacity=".45"/>
+      <text x="90" y="180" fill="${light ? "#8A6717" : "#E8B850"}" font-family="Alexandria, sans-serif" font-weight="700" font-size="64" text-anchor="middle">${txt}</text>
     </svg>`;
   const thumb = it => it.thumbSrc
     ? `<img src="${esc(it.thumbSrc)}" alt="${esc(label(it))}: ${esc(it.title)}" loading="lazy" data-fb="${it.kind === "ep" ? pad(it.n) : "0" + it.n}" data-light="${it.kind === "app" ? 1 : ""}">`
