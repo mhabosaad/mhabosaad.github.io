@@ -520,3 +520,71 @@ dialog[open]{animation:pop .3s ease}
 .f-prev.many img{width:100%;aspect-ratio:1;object-fit:cover}
 .f-prev.many p{grid-column:1/-1;margin:0}
 @media(max-width:899px){.offer{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 20px}.offer-gift{width:68px;height:68px;border-radius:20px;font-size:36px}.offer ul{grid-template-columns:minmax(0,1fr)}.offer-btn{width:100%}}
+/* صفحة استوديو توليد الأصوات (voice.html) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.vs-hero{padding:28px 0 88px;background:radial-gradient(ellipse at 15% 10%,var(--bg2),transparent 60%),var(--bg)}
+.vs-head{max-width:720px;margin-bottom:32px}
+.vs-head h1{font-size:clamp(30px,5.2vw,52px);line-height:1.2}
+.vs-head p{font-size:clamp(17px,2vw,19px);color:var(--muted);margin:14px 0 0}
+.vs-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"ed set" "run set";gap:24px;align-items:start}
+.vs-editor{grid-area:ed}.vs-settings{grid-area:set}.vs-run{grid-area:run}
+.vs-run .vs-actions{margin-top:0}
+.vs-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.vs-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.vs-card h2{font-size:21px}
+.vs-card-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.vs-card-h h2{flex:1}
+.vs-ico{width:42px;height:42px;border-radius:14px;background:var(--petrol);display:grid;place-items:center;flex:none}
+.vs-ico svg{width:22px;height:22px;fill:none;stroke:#D4B278;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vs textarea,.vs select{width:100%;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:14px 16px}
+.vs textarea{min-height:220px;resize:vertical}
+.vs select{min-height:50px;padding:10px 14px;font-size:16px}
+.vs textarea:focus,.vs select:focus{border-color:var(--gold);outline:none}
+.vs-count-row{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:14px;color:var(--muted)}
+.vs-count{font:600 14px var(--head);direction:ltr;color:var(--petrol)}
+.vs-count.over{color:#B3261E}
+.vs-seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.vs-seg label{position:relative;cursor:pointer}
+.vs-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.vs-seg span{display:grid;place-items:center;min-height:40px;padding:0 18px;border-radius:999px;font:600 15px var(--head);color:var(--muted);transition:background .2s,color .2s}
+.vs-seg input:checked+span{background:var(--petrol);color:var(--petrol-ink)}
+.vs-seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.vs-seg-wide{display:flex}
+.vs-seg-wide label{flex:1}
+.vs-label{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 15px var(--head);margin:18px 0 8px}
+.vs-label output{font:500 14px "IBM Plex Sans Arabic",sans-serif;color:var(--gold)}
+.vs-voice-row{display:flex;gap:10px}
+.vs-voice-row select{flex:1}
+.vs-sample{min-height:50px;padding:0 16px;flex:none}
+.vs-sample .ico{width:18px;height:18px}
+.vs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.vs-chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--head);cursor:pointer;transition:border-color .2s,background .2s}
+.vs-chips button[aria-pressed=true]{border-color:var(--gold);background:var(--gold-soft)}
+.vs-note{font-size:13.5px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.vs input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.vs-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.vs-gen{flex:1;min-height:58px;font-size:18px}
+.vs-gen[disabled]{opacity:.75;cursor:progress;transform:none}
+.vs-status{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.vs-status p{margin:0;font-weight:500}
+.vs-status[data-state=error] {border-color:#E3B7B3;background:light-dark(#FBF1EF,#3A2424)}
+.vs-status[data-state=error] p,.vs-status[data-state=unsupported] p{color:light-dark(#8C1D18,#F2B8B5)}
+.vs-status[data-state=unsupported]{border-color:#E3B7B3}
+.vs-status[data-state=done]{border-color:var(--gold)}
+.vs-bar{height:8px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.vs-bar i{display:block;height:100%;width:var(--p,2%);background:linear-gradient(90deg,var(--gold),#D4B278);border-radius:inherit;transition:width .3s}
+.vs-retry{margin-top:12px;min-height:44px}
+.vs-result{margin-top:18px;padding:18px;border-radius:20px;border:1.5px solid var(--gold);background:linear-gradient(180deg,var(--card),var(--bg))}
+.vs-result-h{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.vs-result-h h3{font-size:18px}
+.vs-result-h p{margin:0;font-size:14px;color:var(--muted)}
+.vs-result audio{width:100%;height:48px}
+.vs-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.vs-dl .btn{flex:1;min-width:140px;min-height:48px}
+.vs-privacy p,.vs-terms p{margin:12px 0 0}
+.vs-terms ul{margin:10px 0 0;padding-inline-start:20px;color:var(--muted)}
+.vs-terms li{margin:4px 0}
+.vs-terms a,.vs-privacy a{color:var(--petrol)}
+@media(max-width:899px){.vs-grid,.vs-info{grid-template-columns:minmax(0,1fr)}.vs-grid{grid-template-areas:"ed" "set" "run"}.vs-card{padding:20px}}
+/* سبع خدمات: البطاقة الأخيرة في منتصف الصف الثالث على الكمبيوتر */
+@media(min-width:900px){.svc-grid .svc:nth-child(7):last-child{grid-column:3 / span 2}}

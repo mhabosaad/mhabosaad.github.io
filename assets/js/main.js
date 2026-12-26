@@ -61,6 +61,7 @@
     lens: '<svg viewBox="0 0 32 32"><path d="M10 5H7a2 2 0 0 0-2 2v3M22 5h3a2 2 0 0 1 2 2v3M10 27H7a2 2 0 0 1-2-2v-3M22 27h3a2 2 0 0 0 2-2v-3"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>',
     design: '<svg viewBox="0 0 32 32"><path d="M16 4a12 12 0 1 0 0 24c1.7 0 2.6-1.2 2.6-2.5 0-.7-.3-1.3-.7-1.8-.4-.5-.7-1.1-.7-1.8 0-1.4 1.1-2.5 2.5-2.5h2.6A5.7 5.7 0 0 0 28 13.7C28 8.3 22.6 4 16 4z"/><circle cx="10" cy="14" r="1.6" fill="currentColor"/><circle cx="14" cy="9.5" r="1.6" fill="currentColor"/><circle cx="20" cy="9.5" r="1.6" fill="currentColor"/></svg>',
     learn: '<svg viewBox="0 0 32 32"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v6c0 2 3.1 4 7 4s7-2 7-4v-6"/><path d="M29 12v7"/></svg>',
+    voice: '<svg viewBox="0 0 32 32"><path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M28 13v6"/></svg>',
     promo: '<svg viewBox="0 0 32 32"><path d="M5 13v6h4l11 6V7L9 13z"/><path d="M10 19l2 7h3l-1.6-5.2"/><path d="M24 12.5a5 5 0 0 1 0 7M27 9.5a9.4 9.4 0 0 1 0 13"/></svg>'
   };
   // خدمة بزر رابط (مثل المحتوى التعليمي) أو بنموذج طلب

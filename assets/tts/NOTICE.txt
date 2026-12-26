@@ -1,0 +1,11 @@
+Supertonic 3 — Copyright (c) 2026 Supertone Inc.
+Licensed under the OpenRAIL-M license (see LICENSE.txt in this folder).
+Source: https://huggingface.co/Supertone/supertonic-3
+
+Modifications made for the MHABOSAAD AI Voice Studio (browser use):
+- onnx/text_encoder.onnx and onnx/vector_estimator.onnx: dynamically quantized to 8-bit weights (onnxruntime quantize_dynamic).
+- onnx/vocoder.onnx: weights stored as float16 with Cast-to-float32 nodes (computation stays float32).
+- voices/*.json: same voice style values as voice_styles/*.json, rounded to 5 decimals, metadata removed.
+onnx/duration_predictor.onnx, onnx/tts.json and onnx/unicode_indexer.json are unchanged.
+
+The use-based restrictions in Attachment A of LICENSE.txt apply to everyone who uses this model through the site.
