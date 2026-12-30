@@ -182,6 +182,8 @@ window.SITE_CONFIG = {
   portfolio: [
     { name: "حلول هتان", title: "إعلان موشن جرافيك لشركة حلول هتان للخدمات التجارية", category: "motion",
       image: "assets/works/halool-hattan-poster.jpg", video: "assets/works/halool-hattan-ad.mp4", link: "", demo: false },
+    { name: "مملكة الهدايا", title: "موشن جرافيك لحفل افتتاح متجر مملكة الهدايا", category: "motion",
+      image: "assets/works/kingdom-of-gifts-poster.jpg", video: "assets/works/kingdom-of-gifts-opening.mp4", link: "", demo: false },
     { name: "كوفي VERSITO", title: "موشن جرافيك إعلاني لكوفي VERSITO", category: "motion",
       image: "assets/works/versito-poster.jpg", video: "assets/works/versito-motion.mp4", link: "", demo: false },
     { name: "قيلة يوم", title: "موشن جرافيك إعلاني لـ قيلة يوم", category: "motion",
