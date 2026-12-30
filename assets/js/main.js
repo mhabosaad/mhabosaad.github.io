@@ -327,7 +327,7 @@
     $("#filters").innerHTML = used.map(k => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${cats[k]}</button>`).join("");
     $("#workGrid").innerHTML = works.filter(w => filter === "all" || w.category === filter).map(w => {
       const tag = w.video ? "button" : w.link ? "a" : "div";
-      const attr = w.video ? ` type="button" data-video="${esc(w.video)}" data-poster="${esc(w.image || "")}" data-title="${esc(w.title)}" data-type="${esc(cats[w.category] || "")}" data-link="${esc(w.link || "")}" data-link-label="${esc(w.linkLabel || "فتح العمل")}" data-loop="${w.loop ? 1 : ""}" aria-label="تشغيل: ${esc(w.title)}"`
+      const attr = w.video ? ` type="button" data-video="${esc(w.video)}" data-poster="${esc(w.image || "")}" data-title="${esc(w.title)}" data-type="${esc(cats[w.category] || "")}" data-link="${esc(w.link || "")}" data-link-label="${esc(w.linkLabel || "فتح العمل")}" data-loop="${w.loop ? 1 : ""}" data-wide="${w.wide ? 1 : ""}" aria-label="تشغيل: ${esc(w.title)}"`
         : w.link ? ` href="${esc(w.link)}" target="_blank" rel="noopener"` : "";
       const play = w.video ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : "";
       return `<${tag} class="work"${attr}>
@@ -344,6 +344,7 @@
     $("#vTitle").textContent = b.dataset.title;
     const type = document.createElement("small"); type.textContent = b.dataset.type; $("#vTitle").append(type);
     vid.poster = b.dataset.poster; vid.src = b.dataset.video; vid.loop = !!b.dataset.loop;
+    vdlg.classList.toggle("wide", !!b.dataset.wide);
     const vl = $("#vLink"); vl.hidden = !b.dataset.link;
     if (b.dataset.link) { vl.href = b.dataset.link; vl.lastChild.textContent = " " + b.dataset.linkLabel; }
     if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute("open", "");

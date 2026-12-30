@@ -142,6 +142,7 @@ img{max-width:100%;display:block}
 .vdlg{width:min(400px,calc(100vw - 24px))}
 .vdlg .dlg-h small{display:block;color:var(--muted);font:400 14px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif}
 .vdlg video{display:block;width:100%;max-height:calc(100dvh - 130px);aspect-ratio:9/16;background:#000}
+.vdlg.wide{width:min(900px,calc(100vw - 24px))}.vdlg.wide video{aspect-ratio:16/9}
 .vfoot{padding:14px}.vfoot .btn{width:100%}.vfoot:has([hidden]){display:none}
 
 /* ===== About ===== */
